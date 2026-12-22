@@ -14,6 +14,6 @@ renderScene(c,{layers:[lower()]},0,images);assert.equal(ctx.getImageData(0,0,1,1
 const p={layers:[ticker()]};renderScene(c,p,0,images);const a=Buffer.from(ctx.getImageData(400,978,1400,102).data);renderScene(c,p,2,images);assert.notDeepEqual(a,Buffer.from(ctx.getImageData(400,978,1400,102).data));
 renderScene(c,{layers:[layer('image',{src:'sample',x:100,y:100,w:400,h:200})]},0,images);assert.equal(ctx.getImageData(200,150,1,1).data[1],255);
 renderScene(c,{layers:card('LES RENDEZ-VOUS\nDU MYSTÈRE','Avec Patricia Doré')},0,images);assert.equal(ctx.getImageData(0,0,1,1).data[3],255);
-console.log('PASS : 10 modèles rendus en Full HD, transparence, titre, défilement, calque image.');
+console.log('PASS : '+templates.length+' modèles rendus en Full HD, transparence, titre, défilement, calque image.');
 
 })().catch(err=>{console.error(err);process.exit(1)});

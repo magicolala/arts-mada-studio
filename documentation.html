@@ -30,15 +30,15 @@
 <div class="nav-title">Commencer</div>
 <a href="#demarrage" class="active">Prise en main</a><a href="#bandeau">Le premier bandeau</a>
 <div class="nav-title">Créer</div>
-<a href="#titres">Titres &amp; génériques</a><a href="#images">Images &amp; Canva</a><a href="#transparence">Transparence</a><a href="#defilant">Bandeau défilant</a><a href="#bibliotheque">Bibliothèque &amp; sauvegarde</a>
+<a href="#titres">Titres &amp; génériques</a><a href="#images">Images &amp; Canva</a><a href="#fonds-animes">Fonds animés</a><a href="#transparence">Transparence</a><a href="#defilant">Bandeau défilant</a><a href="#bibliotheque">Bibliothèque &amp; sauvegarde</a>
 <div class="nav-title">Régie OBS</div>
 <a href="#exports">PNG &amp; HTML animé</a><a href="#pack">Collection de scènes JSON</a><a href="#checklist">Checklist avant antenne</a><a href="#depannage">Dépannage</a>
 </nav>
-<div class="sidebar-foot">Version 3 · Décembre 2026<br><a href="guide/Arts_Mada_Studio_TV_Guide_V3.pdf" download>Télécharger le guide PDF</a></div>
+<div class="sidebar-foot">Version 3.1 · Décembre 2026<br><a href="guide/Arts_Mada_Studio_TV_Guide_V3.pdf" download>Télécharger le guide PDF</a></div>
 </aside>
 <main id="contenu">
 <div class="hero">
-<div><div class="eyebrow">Guide utilisateur · V3</div><h1>Prépare ton émission, de A à Z.</h1><p>Crée l’habillage Arts Mada, compose tes visuels et installe tes scènes dans OBS. Tout le parcours de la préparation au direct.</p><div class="hero-actions"><a class="btn red" href="#bandeau">Créer un premier bandeau</a><a class="btn dark" href="guide/Arts_Mada_Studio_TV_Guide_V3.pdf" download>↓ Guide PDF</a></div></div>
+<div><div class="eyebrow">Guide utilisateur · V3.1</div><h1>Prépare ton émission, de A à Z.</h1><p>Crée l’habillage Arts Mada, compose tes visuels et installe tes scènes dans OBS. Tout le parcours de la préparation au direct.</p><div class="hero-actions"><a class="btn red" href="#bandeau">Créer un premier bandeau</a><a class="btn dark" href="guide/Arts_Mada_Studio_TV_Guide_V3.pdf" download>↓ Guide PDF</a></div></div>
 <figure style="margin:0"><img src="guide/titre.webp" alt="Exemple de carton Arts Mada noir et rouge, ICI ON EN PARLE avec Emma Courrège"><figcaption style="color:#ccc">Exemple d’ouverture généré par le studio</figcaption></figure>
 </div>
 <div class="quick">
@@ -70,6 +70,13 @@
 <ol class="step-list"><li><strong>Ajoute tes médias.</strong><p>Clique sur + Image. Sélectionne une photo, une affiche ou une illustration PNG, JPEG, WebP ou GIF (moins de 25 Mo ; GIF converti en image fixe).</p></li><li><strong>Ajuste le cadre.</strong><p>Déplace l’image à la souris, saisis X et Y pour la position, largeur et hauteur pour la taille. Image entière conserve l’image complète ; Remplir (recadrer) remplit le cadre.</p></li><li><strong>Compose l’habillage.</strong><p>Ajoute un titre, un texte ou une forme. Modifie l’ordre des calques avec ↑ et ↓. Pour un visuel plein écran, choisis Adapter plein écran dans les propriétés de l’image.</p></li></ol>
 <div class="tip"><strong>Depuis Canva</strong><p>Ouvre un modèle Canva, télécharge une page en PNG ou JPG, puis importe-la avec + Image. Le panneau Ressources Canva permet de mémoriser le lien de ton dossier privé sur ce navigateur.</p></div>
 <p class="subtle">Les vidéos et fichiers audio ne sont pas importables dans l’éditeur : utilise des sources média dans OBS.</p>
+</section>
+<section id="fonds-animes" data-doc-title="Fonds animés professionnels radio TV">
+<h2>Fonds animés radio / TV</h2><p class="lead">Crée un décor de plateau, un générique vivant ou un synthé animé avec six ambiances conçues pour laisser la parole au contenu.</p>
+<figure><img src="guide/motion-styles.webp" alt="Six fonds animés Arts Mada : dégradé premium, ondes radio, rubans TV, lumières studio, poussière cinéma et grille newsroom" loading="lazy"><figcaption>Exemples dans la palette rouge Arts Mada — une image fixe de chaque animation.</figcaption></figure>
+<ol class="step-list"><li><strong>Choisis ton format.</strong><p>« Générique animé », « Attente animée » ou « Synthé animé » proposent un habillage prêt à modifier. Pour une composition existante, clique sur + Fond animé pour ajouter un calque derrière les autres éléments.</p></li><li><strong>Personnalise le décor.</strong><p>Sélectionne le fond dans Calques et clique sur l’une des six vignettes dans Propriétés du calque. Choisis l’une des quatre palettes (Arts Mada, Nuit bleue, Bordeaux or, Graphite) ou règle la base et les deux accents.</p></li><li><strong>Ajuste le mouvement.</strong><p>La Vitesse du décor (0–180 %) règle le mouvement ; 0 % fige l’animation. L’Intensité (0–100 %) règle la présence des effets. « Pause aperçu » met temporairement l’animation en pause dans le studio.</p></li><li><strong>Anime uniquement le bandeau si nécessaire.</strong><p>Sélectionne un synthé, un titre, un texte ou un défilant et utilise la section « Animation du fond ». Le décor s’applique au fond de ce calque ; les autres zones restent transparentes. Utilise « Sans animation » pour désactiver l’effet.</p></li><li><strong>Enregistre et exporte.</strong><p>Les réglages sont conservés dans le JSON du projet et la bibliothèque. Exporter HTML animé et le pack OBS conservent le mouvement en boucle. Le PNG Full HD capture une image fixe du décor.</p></li></ol>
+<div class="tip"><strong>Habillage professionnel de départ</strong><p>Rouge Arts Mada, vitesse 35–55 %, intensité 45–70 %, texte blanc et mouvement discret. Pour garder la caméra visible, anime uniquement le fond du bandeau ou baisse l’opacité globale du calque Fond animé. Si un autre fond opaque se trouve dessous, masque-le aussi. Teste le résultat en régie.</p></div>
+<p class="subtle">Les fonds sont générés localement en temps réel, sans vidéo externe ni connexion Internet. Le PDF V3 d’origine explique les autres fonctions ; cette section Web décrit le nouvel ajout V3.1.</p>
 </section>
 <section id="transparence" data-doc-title="Effets de transparence et fondus">
 <h2>Effets de transparence</h2><p class="lead">Garde le plateau visible tout en conservant une bonne lisibilité du texte.</p>
@@ -117,7 +124,7 @@
 </section>
 </article>
 <div class="page-end"><div><strong>Prêt à préparer l’émission ?</strong><p>Rouvre l’éditeur ou télécharge le guide pour l’avoir sous la main en régie.</p></div><a class="btn red" href="index.html">Ouvrir le studio ↗</a></div>
-<footer><span>Arts Mada Studio TV · Guide V3 — Décembre 2026</span><a href="#contenu">Revenir en haut ↑</a></footer>
+<footer><span>Arts Mada Studio TV · Guide V3.1 — Décembre 2026</span><a href="#contenu">Revenir en haut ↑</a></footer>
 </main></div>
 <script>
 const links=[...document.querySelectorAll('#toc a')];

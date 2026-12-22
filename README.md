@@ -47,3 +47,10 @@ La checklist est mémorisée dans le navigateur, téléchargeable et réinitiali
 ## Documentation utilisateur
 
 Le [guide Web](documentation.html) couvre la préparation d'une émission, la transparence et les exports OBS. Le [PDF imprimable](guide/Arts_Mada_Studio_TV_Guide_V3.pdf) est également disponible depuis le guide et le studio. Les illustrations proviennent des rendus de l'éditeur ; le sommaire et la recherche restent utilisables sans service externe.
+
+
+## V3.1 — Fonds animés broadcast
+
+Six styles procéduraux (Dégradé premium, Ondes radio, Rubans TV, Lumières studio, Poussière cinéma, Grille newsroom), quatre palettes, base et accents éditables, vitesse, intensité, transparence, fondu et aperçu temps réel. Trois nouveaux modèles : Générique animé, Attente animée, Synthé animé. Le bouton + Fond animé insère un fond plein écran en arrière-plan ; les synthés, titres, textes et défilants disposent aussi d'une animation intégrée au calque. Les animations sont rendues localement avec un objectif de 30 images/seconde, dans les HTML autonomes et le pack OBS ; PNG fixe. Le schéma JSON v3 est rétrocompatible (champs additionnels), le PDF V3 initial reste disponible, le guide Web détaille V3.1.
+
+Les tests vérifient les six animations, le gel à 0 %, l'alpha composité et la conservation des paramètres dans le JSON et le HTML généré.
