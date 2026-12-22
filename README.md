@@ -43,3 +43,7 @@ La checklist est mémorisée dans le navigateur, téléchargeable et réinitiali
 
 ### Validation technique
 `node test-render.cjs` (dépendance @napi-rs/canvas) valide les modèles. `node test-obs.cjs` vérifie les pixels alpha, le logo, la génération HTML, les chemins et UUID et crée une archive de test. L'import natif sur OBS et l'exécution réelle du script Windows restent à valider sur le PC régie.
+
+## Documentation utilisateur
+
+Le [guide Web](documentation.html) couvre la préparation d'une émission, la transparence et les exports OBS. Le [PDF imprimable](guide/Arts_Mada_Studio_TV_Guide_V3.pdf) est également disponible depuis le guide et le studio. Les illustrations proviennent des rendus de l'éditeur ; le sommaire et la recherche restent utilisables sans service externe.
