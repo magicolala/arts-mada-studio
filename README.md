@@ -21,3 +21,25 @@ La bibliothèque réside dans IndexedDB sur l'appareil (repli localStorage). Exp
 ## Déploiement GitHub Pages
 
 Settings → Pages → Deploy from a branch → main / (root) → Save. Aucun build, package ou secret requis.
+
+## V3 — Logo officiel, transparence, pack OBS
+
+Le logo d'origine Radio Arts Mada, issu du précédent kit ArtsMada_OBS_V4, est disponible dans l'en-tête, les nouveaux synthés et sous « + Logo Arts Mada ». Le logo peut être déplacé et masqué comme un calque classique.
+
+Chaque calque possède une opacité globale et un fondu de bord optionnel. Les textes, synthés, titres et défilants disposent en plus d'une opacité de fond et de texte indépendante. Les effets sont rendus dans les PNG et les HTML embarqués.
+
+### Pack OBS complet
+
+Dans « Pack OBS », choisir la composition courante, toutes les créations de la bibliothèque, ou les modèles et les créations. Le fichier ZIP contient :
+- Arts_Mada_IMPORT.json : collection de scènes OBS ;
+- collection.template.json et Preparer_collection.cmd : adaptation des chemins après extraction sous Windows ;
+- assets : les HTML animés, PNG transparents et le logo ;
+- images : les images importées, et projets : les compositions éditables JSON ;
+- bibliotheque-studio.json, LISEZ_MOI.txt et CHECKLIST_REGIE.txt.
+
+Indiquer le **dossier exact d'extraction** sur le PC OBS. En cas de déplacement, extraire intégralement le ZIP et lancer Preparer_collection.cmd (Windows) avant de sélectionner Arts_Mada_IMPORT.json dans Collection de scènes → Importer. La caméra unique et les micros doivent être configurés manuellement sur le PC de régie. Les fonds opaques masquent la caméra ; les bandeaux transparents la laissent visible. Ne pas diffuser directement la scène SOURCE.
+
+La checklist est mémorisée dans le navigateur, téléchargeable et réinitialisable pour chaque émission.
+
+### Validation technique
+`node test-render.cjs` (dépendance @napi-rs/canvas) valide les modèles. `node test-obs.cjs` vérifie les pixels alpha, le logo, la génération HTML, les chemins et UUID et crée une archive de test. L'import natif sur OBS et l'exécution réelle du script Windows restent à valider sur le PC régie.
