@@ -25,7 +25,7 @@ body.rd-mode{background:#141317}body.rd-mode .rd{display:block}.rd{overflow-x:cl
 .rd-scenes{margin:30px 0 0;font-size:14px;color:#ffe3e9}
 .rd-nav{position:sticky;top:0;z-index:15;background:#141317e8;backdrop-filter:blur(10px);border-bottom:1px solid var(--rd-line)}.rd-nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .rd-steps{display:flex;gap:4px;overflow-x:auto}.rd-steps a{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:999px;color:var(--rd-mute);text-decoration:none;font-weight:600;font-size:14px}.rd-steps a:hover{color:#fff;background:#25242a}.rd-steps a::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid #5d5a64}.rd-steps a.done{color:#e9e6ec}.rd-steps a.done::before{background:#3fbf7f;border-color:#3fbf7f}
-.rd-docs{display:flex;align-items:center;gap:8px}.rd-docs select{max-width:270px}.rd-saved{font-size:13px;color:#8fd4a4;white-space:nowrap}
+.rd-docs{display:flex;align-items:center;gap:8px}.rd-docs select{max-width:230px;min-height:44px;margin:0}.rd-saved{font-size:13px;color:#8fd4a4;white-space:nowrap}
 .rd-form{display:grid;gap:18px;margin-top:22px}.rd-step{background:var(--rd-card);border-radius:18px;padding:clamp(18px,3vw,30px);min-width:0;scroll-margin-top:80px}
 .rd-step h2{margin:0 0 6px;font-size:30px;line-height:1.05}.rd-help{margin:0 0 18px;color:var(--rd-mute);font-size:15px;max-width:62ch}
 .rd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.rd-span2{grid-column:span 2}
@@ -50,7 +50,7 @@ body.rd-mode{background:#141317}body.rd-mode .rd{display:block}.rd{overflow-x:cl
 .rd-dur{display:flex;align-items:center;gap:2px;font-size:14px;color:var(--rd-mute);background:#1c1b20;border-radius:12px;padding:2px}.rd .rd-dur .rd-icon{width:40px;height:40px;min-height:40px}.rd .rd-dur input{width:52px;min-height:40px;margin:0;text-align:center;padding:6px 2px;background:transparent;font-variant-numeric:tabular-nums}.rd-dur span{padding-right:8px}
 .rd-tools{display:flex;gap:0}.rd-seg-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}.rd .rd-seg input{background:#1c1b20}.rd .rd-seg input:focus{background:#141317}
 .rd-hint{margin:8px 0 0;font-size:14px;color:var(--rd-mute);line-height:1.45}.rd .rd-more{background:none;border:0;min-height:36px;padding:4px 0;font-size:14px;font-weight:600;color:#a6a3ad;margin-top:4px}.rd .rd-more:hover{background:none;color:#fff;text-decoration:underline}
-.rd-t-opening{--c:#ff7a8e}.rd-t-tour{--c:#f3b562}.rd-t-topic{--c:#8cbcff}.rd-t-guest{--c:#c0a6ff}.rd-t-phone{--c:#6fd8ae}.rd-t-media{--c:#6dd3e3}.rd-t-plateau{--c:#e9b3d6}.rd-t-pause{--c:#c9c6d0}.rd-t-recap{--c:#ecd775}.rd-t-end{--c:#ff7a8e}
+.rd-span-all{grid-column:1/-1}.rd-media{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}.rd-media:empty{display:none}.rd-media-tag{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px}.rd-media-tag.ok{background:#17301f;color:#9be7b8}.rd-media-tag.bad{background:#3d2e12;color:#f5c96b}.rd a.rd-media-go,.rd a.rd-media-open{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none}.rd a.rd-media-go{background:var(--rd-red);color:#fff}.rd a.rd-media-go:hover{background:#cc1a46}.rd a.rd-media-open{color:#e6e3ea;border:1px solid #45434c}.rd a.rd-media-open:hover{background:#2f2e35}.rd-medias{margin:6px 0 8px}.rd-media-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--rd-line)}.rd-media-row span{min-width:0}.rd-media-row strong{display:block;overflow-wrap:anywhere}.rd-media-row small{color:var(--rd-mute);font-size:13px}.rd-fwrap{min-width:0}.rd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rd .rd-chip{min-height:38px;padding:6px 13px;border-radius:999px;background:#1c1b20;border:1px solid #3d3b44;font-size:14px;font-weight:500;color:#d8d5dd}.rd .rd-chip:hover{border-color:var(--rd-hot);color:#fff;background:#25242a}.rd-modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.rd .rd-mode{border-radius:999px;background:#1c1b20;border:1.5px solid #45434c}.rd .rd-mode[aria-checked=true]{background:var(--rd-hot);border-color:var(--rd-hot);color:#16141a}.rd-blocks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.rd-blocks>span{font-size:14px;color:var(--rd-mute);font-weight:600;margin-right:4px}.rd .rd-blocks button{border-radius:999px;background:#2a1a20;border:1.5px solid #5a2a38}.rd .rd-blocks button:hover{border-color:var(--rd-hot)}.rd-t-jingle{--c:#b4e86b}.rd .rd-ai-open{margin-left:auto;background:#fff;color:#8f0f2f;border:0;font-weight:800}.rd .rd-ai-open:hover{background:#ffe3e9}dialog.rd-ai{width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;border:0;border-radius:20px;padding:0;background:var(--rd-card);color:var(--rd-ink)}dialog.rd-ai::backdrop{background:#000b}.rd-ai-in{padding:clamp(18px,3vw,28px)}.rd-ai-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.rd-ai-head h2{margin:0;font-size:30px;line-height:1.05}.rd-ai-steps{margin:0;padding-left:22px;display:grid;gap:22px}.rd-ai-steps li::marker{color:var(--rd-hot);font-weight:800}.rd textarea{display:block;width:100%;margin-top:6px;background:var(--rd-field);color:#fff;border:1.5px solid transparent;border-radius:12px;padding:12px 14px;font:500 16px/1.45 Inter,"Segoe UI",sans-serif;resize:vertical}.rd textarea:focus{outline:0;border-color:var(--rd-hot);box-shadow:0 0 0 4px #ff5c7c2e}.rd textarea[readonly]{font-size:13px;color:#cfcbd5}.rd-ai-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.rd a.rd-ai-link{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #45434c;color:#e6e3ea;font-weight:600;text-decoration:none}.rd a.rd-ai-link:hover{background:#2f2e35}.rd-ai-see{margin-top:10px}.rd-ai-see summary{cursor:pointer;color:var(--rd-mute);font-size:14px;min-height:36px;display:flex;align-items:center}.rd-ai-preview:empty{display:none}.rd-ai-preview{margin-top:12px;padding:14px 16px;border-radius:14px;background:#1c1b20}.rd-ai-preview.bad{background:#3d1a22;color:#ffc2cf}.rd-ai-preview strong{display:block;font-size:17px;margin-bottom:6px}.rd-ai-preview ol{margin:8px 0 0;padding-left:20px;color:#dcd9e0;font-size:14px;columns:2;column-gap:24px}.rd-ai-preview p{margin:6px 0 0;font-size:14px;color:#f5c96b}.rd-ai-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}@media(max-width:700px){.rd-ai-preview ol{columns:1}.rd .rd-ai-open{margin-left:0}}.rd-t-stage{--c:#ff9a6b}.rd-nav.mini .rd-nav-in{min-height:52px}.rd-seg{scroll-margin-top:170px}.rd-mini{display:none;align-items:center;gap:14px;padding-top:10px}.rd-nav.mini .rd-mini{display:flex}.rd-mini-run{position:relative;flex:1;min-width:0}.rd-mini-segs{display:flex;height:34px;border-radius:9px;overflow:hidden;background:#2a2930}.rd .rd-mini-segs .rd-run-seg{border-right:2px solid #141317;font-size:12px;padding:0 6px}.rd-mini-target{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed #fff}.rd-mini-clock{flex:none;font:700 20px/1 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;color:#fff}.rd-mini-clock.over{color:#ff8fa3}.rd-t-opening{--c:#ff7a8e}.rd-t-tour{--c:#f3b562}.rd-t-topic{--c:#8cbcff}.rd-t-guest{--c:#c0a6ff}.rd-t-phone{--c:#6fd8ae}.rd-t-media{--c:#6dd3e3}.rd-t-plateau{--c:#e9b3d6}.rd-t-pause{--c:#c9c6d0}.rd-t-recap{--c:#ecd775}.rd-t-end{--c:#ff7a8e}
 .rd-addbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.rd .rd-addbar button{border-radius:999px;background:transparent;border:1.5px solid #45434c;padding:8px 16px}.rd .rd-addbar button::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:7px;border-radius:6px;background:var(--c);color:#16141a;font-weight:800}.rd .rd-addbar button:hover{border-color:var(--c);background:#25242a}
 .rd-checks{display:grid;gap:2px;margin:6px 0 20px}.rd .rd-check{display:flex;gap:12px;align-items:center;min-height:40px;font:400 16px/1.35 Inter,sans-serif;text-align:left;background:none;border:0;padding:4px 0;color:#e6e3ea;border-radius:0}.rd-check i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#1f4a32;color:#8fe0ad;flex-shrink:0;font-weight:800}.rd-check.warn i{background:#4d3a14;color:#f5c96b}.rd button.rd-check:hover{background:none;color:#fff;text-decoration:underline}
 .rd-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.rd .rd-actions .primary{padding:12px 22px;font-size:16px}
@@ -116,13 +116,13 @@ body.rd-mode{background:#141317}body.rd-mode .rd{display:block}.rd{overflow-x:cl
 </main>
 <section class="rd" id="rundownView" aria-labelledby="rdTitle">
 <div class="rd-hero"><div class="rd-wrap">
-<div class="rd-hero-top"><a class="rd-back" href="#">← Studio</a><h1 id="rdTitle" tabindex="-1">Conducteur</h1></div>
+<div class="rd-hero-top"><a class="rd-back" href="#">← Studio</a><h1 id="rdTitle" tabindex="-1">Conducteur</h1><button type="button" class="rd-ai-open" id="rdAiOpen">Créer avec l’IA</button></div>
 <div class="rd-hero-main"><div class="rd-hero-id"><div class="rd-show" id="rdSumName"></div><div class="rd-when" id="rdSumDate"></div></div>
 <div class="rd-hero-clock"><div class="rd-clock" id="rdClock"></div><p class="rd-dur-text" id="rdDurText"></p></div></div>
 <div class="rd-run-box"><div class="rd-run" id="rdRun" role="group" aria-label="Frise de l’émission"></div><div class="rd-target" id="rdTargetMark"><span>Fin prévue</span></div></div>
 <p class="rd-scenes" id="rdScenes"></p>
 </div></div>
-<nav class="rd-nav" aria-label="Étapes du conducteur"><div class="rd-wrap rd-nav-in">
+<nav class="rd-nav" aria-label="Étapes du conducteur"><div class="rd-wrap rd-mini" id="rdMini" aria-hidden="true"><div class="rd-mini-run"><div class="rd-mini-segs" id="rdMiniRun"></div><i class="rd-mini-target" id="rdMiniTarget"></i></div><span class="rd-mini-clock" id="rdMiniClock"></span></div><div class="rd-wrap rd-nav-in">
 <div class="rd-steps" id="rdSteps"><a href="#rdS1" data-step="1">L’émission</a><a href="#rdS2" data-step="2">À l’antenne</a><a href="#rdS3" data-step="3">Le déroulé</a><a href="#rdS4" data-step="4">Envoi</a></div>
 <div class="rd-docs"><select id="rdPick" aria-label="Mes conducteurs"></select><button type="button" id="rdNew">+ Nouveau</button><span class="rd-saved" id="rdSaved" aria-live="polite"></span></div>
 </div></nav>
@@ -133,19 +133,32 @@ body.rd-mode{background:#141317}body.rd-mode .rd{display:block}.rd{overflow-x:cl
 <div class="rd-grid"><label class="rd-field rd-span2">Nom de l’émission<input id="rdName" data-k="name" maxlength="60" autocomplete="off" placeholder="Ex. : Ici on en parle"></label><label class="rd-field">Date<input type="date" id="rdDate" data-k="date"></label><label class="rd-field">Heure de début<input type="time" id="rdStart" data-k="start"></label>
 <label class="rd-field rd-span2">Édition spéciale <small>facultatif</small><input id="rdSpecial" data-k="special" maxlength="60" placeholder="Ex. : Spéciale Noël"></label><label class="rd-field rd-span2">Durée prévue<select id="rdTarget" data-k="target"><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 h</option><option value="90">1 h 30</option><option value="120">2 h</option><option value="180">3 h</option></select></label></div></section>
 <section class="rd-step" id="rdS2" aria-labelledby="rdH2"><h2 id="rdH2">À l’antenne</h2>
-<div class="rd-grid"><label class="rd-field rd-span2">Animation<input id="rdHost" data-k="host" maxlength="60" autocomplete="name" placeholder="Prénom Nom"></label><label class="rd-field rd-span2">Fonction à l’écran<input id="rdHostRole" data-k="hostRole" maxlength="80" placeholder="Ex. : Présentatrice"></label></div>
+<div class="rd-grid"><label class="rd-field rd-span2">Animation<input id="rdHost" data-k="host" maxlength="60" autocomplete="name" placeholder="Prénom Nom"></label><div class="rd-fwrap rd-span2"><label class="rd-field">Fonction à l’écran<input id="rdHostRole" data-k="hostRole" maxlength="80" placeholder="Ex. : Présentatrice"></label><div id="rdHostChips"></div></div></div><datalist id="rdRoles"><option value="Chroniqueur"><option value="Chroniqueuse"><option value="Artiste"><option value="Auteur"><option value="Autrice"><option value="Comédien"><option value="Comédienne"><option value="Musicien"><option value="Musicienne"><option value="Président"><option value="Présidente"><option value="Invité d’honneur"><option value="Invitée d’honneur"></datalist>
 <div class="rd-sub">Invités et chroniqueurs en plateau <small>chacun aura son synthé</small></div><div class="rd-people" id="rdGuests"></div><button type="button" class="rd-add" id="rdAddGuest">+ Ajouter un invité</button></section>
 <section class="rd-step" id="rdS3" aria-labelledby="rdH3"><h2 id="rdH3">Le déroulé</h2>
 <p class="rd-help">Ajoute les séquences dans l’ordre. Glisse-les par la poignée ⠿ ou utilise les flèches : les horaires suivent.</p>
-<ol class="rd-list" id="rdList" aria-label="Séquences de l’émission"></ol><div class="rd-addbar" id="rdAddBar" role="group" aria-label="Ajouter une séquence"></div></section>
+<ol class="rd-list" id="rdList" aria-label="Séquences de l’émission"></ol><div class="rd-addbar" id="rdAddBar" role="group" aria-label="Ajouter une séquence"></div><div class="rd-blocks" id="rdBlocks" role="group" aria-label="Blocs prêts"></div></section>
 <section class="rd-step rd-final" id="rdS4" aria-labelledby="rdH4"><h2 id="rdH4">C’est prêt ?</h2>
 <div class="rd-checks" id="rdChecks"></div>
 <div class="rd-actions"><button type="button" class="primary" id="rdSend">Envoyer à la régie</button><button type="button" id="rdPrint">Imprimer ou PDF</button><button type="button" id="rdNext">Préparer la semaine suivante</button><button type="button" id="rdSavePreset">Enregistrer comme modèle</button></div>
 <div class="rd-share" id="rdShare" hidden><p>Envoie ce lien à la régie (mail, WhatsApp…). Il ouvre ce conducteur, prêt à l’emploi.</p><div><input id="rdLink" readonly aria-label="Lien du conducteur"><button type="button" id="rdCopy">Copier</button><button type="button" id="rdDownload">Fichier</button></div></div>
-<details class="rd-regie" id="rdRegie"><summary>Côté régie : créer les scènes OBS</summary>
+<details class="rd-regie" id="rdRegie"><summary>Côté régie : médias et scènes OBS</summary>
+<div class="rd-medias" id="rdMedias"></div>
 <div class="rd-grid"><label class="rd-field rd-span2">Rubriques du bandeau<input id="rdTags" data-k="tags" maxlength="80" placeholder="Culture / Société / Actualité"></label><label class="rd-field rd-span2">Réalisation technique<input id="rdCredit" data-k="credit" maxlength="80" placeholder="Pour le générique de fin"></label><label class="rd-field rd-span2">Habillage<select id="rdLook" data-k="look"><option value="magazine">Magazine</option><option value="magazine-motion">Magazine animé</option><option value="static">Classique fixe</option><option value="motion">Classique animé</option></select></label></div>
 <div class="rd-actions"><button type="button" class="primary" id="rdCreate">Créer les scènes</button><label class="rd-import">Ouvrir un fichier de conducteur<input type="file" id="rdFile" accept=".json,application/json"></label><button type="button" class="danger" id="rdDelete">Supprimer ce conducteur</button></div></details></section>
 </form>
+<dialog class="rd-ai" id="rdAi" aria-labelledby="rdAiTitle"><form method="dialog" class="rd-ai-in" id="rdAiForm">
+<div class="rd-ai-head"><h2 id="rdAiTitle">Créer le conducteur avec l’IA</h2><button type="button" class="rd-icon" id="rdAiClose" aria-label="Fermer">✕</button></div>
+<p class="rd-help">Fonctionne avec l’IA de ton choix (Claude, ChatGPT, Mistral…). Ce que tu écris est envoyé à cette IA : n’y mets rien de confidentiel.</p>
+<ol class="rd-ai-steps">
+<li><label class="rd-field" for="rdAiAsk">Décris ton émission, ou colle un ancien conducteur, un mail, des notes</label><textarea id="rdAiAsk" rows="5" maxlength="6000" placeholder="Ex. : émission spéciale Noël d’1 h 30 avec Rabah Bahloul et Judith Brunel, trois sujets (bilan culturel, vitraux de Notre-Dame, résolutions), Nora Lys chante « Lumière » en live, une pause."></textarea>
+<div class="rd-ai-row"><button type="button" class="primary" id="rdAiCopy">Copier la demande</button><a class="rd-ai-link" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Ouvrir Claude ↗</a><a class="rd-ai-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Ouvrir ChatGPT ↗</a></div>
+<details class="rd-ai-see"><summary>Voir la demande envoyée à l’IA</summary><textarea id="rdAiPrompt" rows="8" readonly aria-label="Demande pour l’IA"></textarea></details></li>
+<li><label class="rd-field" for="rdAiReply">Colle ici la réponse de l’IA</label><textarea id="rdAiReply" rows="5" placeholder="La réponse commence par { et contient « segments »."></textarea>
+<div class="rd-ai-row"><button type="button" id="rdAiCheck">Vérifier la réponse</button></div>
+<div class="rd-ai-preview" id="rdAiPreview" aria-live="polite"></div></li></ol>
+<div class="rd-ai-foot"><button type="button" id="rdAiCancel">Annuler</button><button type="button" class="primary" id="rdAiApply" disabled>Remplacer mon conducteur</button></div>
+</form></dialog>
 <div class="rd-toast" id="rdToast" role="status" hidden><span></span><button type="button">Annuler</button></div>
 </section>
 <div class="print-sheet" id="printSheet"></div>
@@ -429,11 +442,13 @@ const SHOW_SCENES=['opening','waiting','direct','plateau','bands','phone','topic
 const SHOW_LOOKS=['magazine','magazine-motion','static','motion'];
 /* Blocs du conducteur : libellé, durée par défaut (minutes), titre proposé et aide pour la précision. */
 const RUNDOWN_TYPES={
+ jingle:{name:'Jingle',minutes:1,title:'',detail:''},
  opening:{name:'Ouverture',minutes:1,title:'Ouverture',detail:'Sous-titre du générique (facultatif)'},
  tour:{name:'Tour de table',minutes:5,title:'Tour de table',detail:'Présentation des invités'},
  topic:{name:'Sujet',minutes:15,title:'',detail:'Précision affichée sous le titre (facultatif)'},
  guest:{name:'Invité',minutes:10,title:'',detail:'Fonction de l’invité'},
  phone:{name:'Téléphone',minutes:8,title:'',detail:'Fonction (par défaut : Intervention téléphonique)'},
+ stage:{name:'Scène live',minutes:5,title:'',detail:''},
  media:{name:'Média',minutes:3,title:'Médias',detail:'Légende commune (facultatif)'},
  plateau:{name:'Plateau',minutes:5,title:'Retour plateau',detail:'Échanges en plateau'},
  pause:{name:'Pause',minutes:2,title:'Pause',detail:'On se retrouve dans quelques instants'},
@@ -443,9 +458,9 @@ const RUNDOWN_TYPES={
 const rseg=(type,title='',minutes,detail='')=>({type,title,minutes:minutes??RUNDOWN_TYPES[type].minutes,detail});
 const SHOW_PRESETS=[
  {id:'ioep',name:'Ici on en parle',host:'Emma Courrège',hostRole:'Présentatrice',tags:'Culture / Société / Actualité',credit:'Cédric Oloa',look:'magazine',start:'15:00',target:60,
-  segments:[rseg('opening'),rseg('tour'),rseg('topic'),rseg('topic'),rseg('pause'),rseg('topic'),rseg('recap'),rseg('end')]},
+  segments:[rseg('jingle','Générique de début'),rseg('opening'),rseg('tour'),rseg('topic'),rseg('topic'),rseg('pause'),rseg('topic'),rseg('recap'),rseg('jingle','Générique de fin'),rseg('end')]},
  {id:'libre',label:'Nouvelle émission',name:'',host:'',hostRole:'',tags:'Culture / Société / Actualité',credit:'',look:'magazine',start:'',target:60,
-  segments:[rseg('opening'),rseg('tour'),rseg('topic'),rseg('end')]}
+  segments:[rseg('jingle','Générique de début'),rseg('opening'),rseg('tour'),rseg('topic'),rseg('end')]}
 ];
 function parsePeople(text){
  return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).slice(0,40).map(l=>{
@@ -522,6 +537,7 @@ function buildRundown(r){
   else if(s.type==='topic'){topicCount++;add('Sujet '+topicCount+' · '+(title||'Sujet'),k.topic(title||'Sujet '+topicCount,detail,topicCount),i);medias(s,i)}
   else if(s.type==='guest'&&title)add('Synthé '+title,k.synthe(title,detail),i,true);
   else if(s.type==='phone'&&title)add('Téléphone '+title,k.phone(title,detail),i,true);
+  else if(s.type==='stage'&&title)add('Live '+title,k.synthe(title,detail?'En live : « '+detail+' »':'En live sur le plateau'),i);
   else if(s.type==='media')medias(s,i);
   else if(s.type==='recap')add('À retenir',k.recap(title,detail),i);
   else if(s.type==='pause')add('Pause',k.pause(detail),i);
@@ -827,7 +843,7 @@ function updateCanvaFolder(value){const a=$('openCanvaFolder');try{const u=new U
 try{$('canvaFolder').value=localStorage.getItem('arts-mada-canva-folder')||''}catch{}updateCanvaFolder($('canvaFolder').value);$('canvaFolder').addEventListener('change',()=>updateCanvaFolder($('canvaFolder').value));
 /* Conducteur : un formulaire guidé que l’animateur remplit seul, partageable par lien avec la régie, qui crée ensuite les scènes OBS. */
 const RD_STORE='arts-mada-conducteurs',RD_PRESETS='arts-mada-presets',RD_CURRENT='arts-mada-conducteur-actif',RD_LAST_PRESET='arts-mada-dernier-modele';
-const RD_ORDER=['opening','tour','topic','guest','phone','media','plateau','pause','recap','end'];
+const RD_ORDER=['jingle','opening','tour','topic','guest','phone','stage','media','plateau','pause','recap','end'];
 /* Champs proposés par type de séquence : [clé, libellé, exemple]. */
 const RD_FIELDS={
  opening:[['detail','Sous-titre à l’écran','Automatique : édition spéciale et « Avec … »']],
@@ -835,13 +851,15 @@ const RD_FIELDS={
  topic:[['title','Titre du sujet','Ex. : Les vitraux de Notre-Dame'],['detail','Précision à l’écran','Ex. : avec Claire Tabouret']],
  guest:[['title','Nom de l’invité','Prénom Nom'],['detail','Fonction','Ex. : Comédien']],
  phone:[['title','Nom de la personne au téléphone','Prénom Nom'],['detail','Fonction','Intervention téléphonique']],
- media:[['title','Quel média ?','Ex. : extrait du concert, photos de l’expo']],
+ jingle:[],
+ stage:[['title','Artiste','Prénom Nom ou nom du groupe'],['detail','Chanson','Titre du morceau'],['link','Instrumental ou playback','Lien YouTube, Drive… (facultatif)'],['tech','Besoins techniques','Ex. : micro main, instrumental à lancer']],
+ media:[['link','Lien de la vidéo','Colle le lien YouTube, Instagram, TikTok…'],['title','Ce que c’est','Ex. : extrait du concert']],
  plateau:[['title','Thème de l’échange','Ex. : questions des auditeurs']],
  pause:[['detail','Message à l’écran','On se retrouve dans quelques instants']],
  recap:[['detail','Infos à l’écran','Ex. : dates, lieu, site internet']],
  end:[]
 };
-const RD_NEEDS_TITLE={topic:'ajoute un titre',guest:'indique le nom de l’invité',phone:'indique le nom de la personne'};
+const RD_NEEDS_TITLE={stage:'indique l’artiste',topic:'ajoute un titre',guest:'indique le nom de l’invité',phone:'indique le nom de la personne'};
 const rdText=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const rdTwo=n=>String(n).padStart(2,'0');
 const rdISO=d=>d.getFullYear()+'-'+rdTwo(d.getMonth()+1)+'-'+rdTwo(d.getDate());
@@ -852,7 +870,7 @@ function rdNormalize(o){
   date:/^\d{4}-\d{2}-\d{2}$/.test(o.date)?o.date:'',start:/^\d{2}:\d{2}$/.test(o.start)?o.start:'',target:clamp(Math.round(Number(o.target)||60),5,600),
   host:rdText(o.host,60),hostRole:rdText(o.hostRole,80),tags:rdText(o.tags,80),credit:rdText(o.credit,80),look:SHOW_LOOKS.includes(o.look)?o.look:'magazine',
   guests:people(o.guests),
-  segments:(Array.isArray(o.segments)?o.segments:[]).filter(s=>RUNDOWN_TYPES[s?.type]).slice(0,80).map(s=>({id:rdText(s.id,40)||uid(),type:s.type,title:rdText(s.title,80),detail:rdText(s.detail,120),notes:rdText(s.notes,300),minutes:clamp(Math.round(Number(s.minutes)||0),0,600)})),
+  segments:(Array.isArray(o.segments)?o.segments:[]).filter(s=>RUNDOWN_TYPES[s?.type]).slice(0,80).map(s=>({id:rdText(s.id,40)||uid(),type:s.type,title:rdText(s.title,80),detail:rdText(s.detail,120),notes:rdText(s.notes,300),link:rdText(s.link,2048),tech:rdText(s.tech,160),...(s.type==='jingle'?{mode:['usual','own','request'].includes(s.mode)?s.mode:'usual'}:{}),minutes:clamp(Math.round(Number(s.minutes)||0),0,600)})),
   updated:Number(o.updated)||Date.now()}
 }
 const rdLoad=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return Array.isArray(v)?v:f}catch{return f}};
@@ -861,7 +879,7 @@ let rdAll=rdLoad(RD_STORE,[]).map(rdNormalize),rdCustom=rdLoad(RD_PRESETS,[]).fi
 function rdPresets(){return [...SHOW_PRESETS.map(p=>({...p,label:p.label||p.name})),...rdCustom.map(p=>({...rdNormalize(p),id:rdText(p.id,60),label:rdText(p.label,60)||rdText(p.name,60),custom:true}))]}
 function rdFromPreset(p,keep={}){return rdNormalize({...keep,preset:p.id,name:p.name,special:'',host:p.host,hostRole:p.hostRole,tags:p.tags,credit:p.credit,look:p.look,start:p.start||keep.start||'',target:p.target||60,guests:p.guests||[],segments:(p.segments||[]).map(s=>({...s,id:uid()}))})}
 /* Squelette réutilisable : on garde la structure, on vide ce qui change d’une émission à l’autre. */
-function rdBlank(segments){return segments.map(s=>({...s,id:uid(),title:RD_NEEDS_TITLE[s.type]||s.type==='media'?'':s.title,detail:RD_NEEDS_TITLE[s.type]?'':s.detail,notes:''}))}
+function rdBlank(segments){return segments.map(s=>({...s,id:uid(),title:RD_NEEDS_TITLE[s.type]||s.type==='media'?'':s.title,detail:RD_NEEDS_TITLE[s.type]?'':s.detail,notes:'',link:''}))}
 function rdForBuild(r=rd){return {...r,guests:r.guests.filter(g=>g.name.trim())}}
 function rdEl(tag,props={},...kids){
  const e=document.createElement(tag);
@@ -917,7 +935,7 @@ function rdRenderGuests(focusLast=false){
  const box=$('rdGuests');
  box.replaceChildren(...rd.guests.map((g,i)=>rdEl('div',{class:'rd-person'},
   rdEl('input',{value:g.name,maxLength:60,placeholder:'Prénom Nom','aria-label':'Nom de l’invité '+(i+1),oninput:e=>{g.name=e.target.value;rdChanged()},onkeydown:rdGuestEnter}),
-  rdEl('input',{value:g.role,maxLength:80,placeholder:'Fonction, ex. : Comédienne','aria-label':'Fonction de l’invité '+(i+1),oninput:e=>{g.role=e.target.value;rdChanged()},onkeydown:rdGuestEnter}),
+  rdEl('input',{value:g.role,maxLength:80,placeholder:'Fonction, ex. : Comédienne',list:'rdRoles','aria-label':'Fonction de l’invité '+(i+1),oninput:e=>{g.role=e.target.value;rdChanged()},onkeydown:rdGuestEnter}),
   rdEl('button',{type:'button',class:'rd-icon',title:'Retirer','aria-label':'Retirer '+(g.name||'l’invité '+(i+1)),text:'✕',onclick:()=>{
    const gone=rd.guests.splice(i,1)[0];rdRenderGuests();rdChanged();
    if(gone.name.trim())rdToast(gone.name+' retiré(e).',()=>{rd.guests.splice(i,0,gone);rdRenderGuests();rdChanged()})}}))));
@@ -937,7 +955,7 @@ function rdSegItem(s){
    rdEl('div',{class:'rd-seg-head'},handle,rdEl('span',{class:'rd-type'}),rdEl('span',{class:'rd-spacer'}),
     rdEl('div',{class:'rd-dur'},rdEl('button',{type:'button',class:'rd-icon','aria-label':'Une minute de moins',text:'−',onclick:()=>step(-1)}),minutes,rdEl('button',{type:'button',class:'rd-icon','aria-label':'Une minute de plus',text:'+',onclick:()=>step(1)}),rdEl('span',{text:'min'})),
     rdEl('div',{class:'rd-tools'},rdEl('button',{type:'button',class:'rd-icon rd-up',title:'Monter','aria-label':'Monter',text:'↑',onclick:()=>rdMove(s.id,-1,'.rd-up')}),rdEl('button',{type:'button',class:'rd-icon rd-down',title:'Descendre','aria-label':'Descendre',text:'↓',onclick:()=>rdMove(s.id,1,'.rd-down')}),rdEl('button',{type:'button',class:'rd-icon',title:'Supprimer','aria-label':'Supprimer la séquence',text:'✕',onclick:()=>rdRemove(s.id)}))),
-   RD_FIELDS[s.type].length?rdEl('div',{class:'rd-seg-fields'},...RD_FIELDS[s.type].map(([k,label,ph])=>rdEl('label',{class:'rd-field'},label,rdEl('input',{value:s[k],maxLength:k==='title'?80:120,placeholder:ph,oninput:e=>{s[k]=e.target.value;rdChanged()}})))):null,
+   rdSegFields(s,li),
    rdEl('p',{class:'rd-hint'}),
    rdSegNotes(s)));
  li.addEventListener('dragstart',e=>{rdDragId=s.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',s.id);requestAnimationFrame(()=>li.classList.add('dragging'))});
@@ -951,7 +969,72 @@ function rdSegNotes(s){
  const more=rdEl('button',{type:'button',class:'rd-more',text:'+ Note pour la régie',onclick:()=>{more.replaceWith(field);field.querySelector('input').focus()}});
  return more
 }
-function rdRenderList(){$('rdList').replaceChildren(...rd.segments.map(rdSegItem));rdRefresh()}
+/* Médias : plateforme reconnue d’après le lien, et passage direct au convertisseur (Arts Mada Extracteur) avec le lien prérempli. */
+const RD_EXTRACTOR='https://cedric-os.tail4864f4.ts.net:10000/artsmada/';
+const RD_PLATFORMS=[['YouTube',['youtube.com','youtu.be']],['Instagram',['instagram.com']],['TikTok',['tiktok.com']],['Facebook',['facebook.com','fb.watch']],['LinkedIn',['linkedin.com']],['Dailymotion',['dailymotion.com','dai.ly']],['Pinterest',['pinterest.com','pinterest.fr','pinterest.ca','pinterest.ch','pinterest.es','pinterest.it','pinterest.de','pinterest.pt','pinterest.co.uk','pin.it']]];
+function rdPlatform(link){
+ if(!link)return {ok:false,text:''};
+ let u;try{u=new URL(link)}catch{return {ok:false,text:'ce n’est pas un lien complet (il doit commencer par https://)'}}
+ if(!/^https?:$/.test(u.protocol))return {ok:false,text:'ce n’est pas un lien web'};
+ const host=u.hostname.toLowerCase(),is=d=>host===d||host.endsWith('.'+d);
+ if(is('spotify.com')||host==='spotify.link')return {ok:false,text:'Spotify est protégé (DRM) : demande le fichier à l’artiste'};
+ const found=RD_PLATFORMS.find(([,ds])=>ds.some(is));
+ return found?{ok:true,name:found[0],text:found[0]+' · convertible en MP4'}:{ok:false,name:host,text:host.replace(/^www\./,'')+' n’est pas pris en charge par le convertisseur : demande le fichier vidéo'}
+}
+const rdConvertURL=link=>RD_EXTRACTOR+'?url='+encodeURIComponent(link)+'&q=1080';
+// Lien valable : convertible, ou pour un jingle n’importe quel lien web sauf Spotify (Drive, WeTransfer, SoundCloud…).
+function rdLinkOk(s){const m=rdPlatform(s.link);return m.ok||((s.type==='jingle'||s.type==='stage')&&/^https?:\/\/[^/\s]+\.[^/\s]+/i.test(s.link)&&!/Spotify/.test(m.text))}
+function rdMediaState(li,s){
+ const box=li.querySelector('.rd-media');if(!box)return;const m=rdPlatform(s.link),ok=rdLinkOk(s);
+ const text=m.ok?m.text:ok?'Lien transmis à la régie ('+new URL(s.link).hostname.replace(/^www\./,'')+')':m.text;
+ box.replaceChildren(...(!s.link?[]:[rdEl('span',{class:'rd-media-tag'+(ok?' ok':' bad'),text:(ok?'✓ ':'! ')+text}),
+  m.ok?rdEl('a',{class:'rd-media-go',href:rdConvertURL(s.link),target:'_blank',rel:'noopener',text:'Convertir en MP4 ↗'}):null,
+  /^https?:/i.test(s.link)?rdEl('a',{class:'rd-media-open',href:s.link,target:'_blank',rel:'noopener noreferrer',text:s.type!=='media'?'Écouter ↗':'Voir la vidéo ↗'}):null].filter(Boolean)))
+}
+function rdRenderMedias(){
+ const vids=rd.segments.filter(s=>(s.type==='media'||s.type==='stage'||s.type==='jingle'&&s.mode==='own')&&s.link),asks=rd.segments.filter(s=>s.type==='jingle'&&s.mode==='request');
+ const row=(title,sub,action)=>rdEl('div',{class:'rd-media-row'},rdEl('span',{},rdEl('strong',{text:title}),rdEl('small',{text:sub})),action);
+ $('rdMedias').replaceChildren(
+  ...(vids.length?[rdEl('p',{class:'rd-sub',text:'À récupérer ('+vids.length+')'}),...vids.map(s=>{const m=rdPlatform(s.link),title=s.type==='stage'?'Instrumental · '+(s.title.trim()||'artiste')+(s.detail.trim()?' (« '+s.detail.trim()+' »)':''):(s.type==='jingle'?'Jingle · ':'')+(s.title.trim()||'Média');
+   return row(title,m.ok?m.name:rdLinkOk(s)?new URL(s.link).hostname.replace(/^www\./,''):m.text,m.ok?rdEl('a',{class:'rd-media-go',href:rdConvertURL(s.link),target:'_blank',rel:'noopener',text:'Convertir en MP4 ↗'}):/^https?:/i.test(s.link)?rdEl('a',{class:'rd-media-open',href:s.link,target:'_blank',rel:'noopener noreferrer',text:'Ouvrir ↗'}):null)})]:[]),
+  ...(asks.length?[rdEl('p',{class:'rd-sub',text:'Jingles à créer ('+asks.length+')'}),...asks.map(s=>row('Jingle · '+(s.title.trim()||'spécial'),s.detail.trim()||'Descriptif à compléter',null))]:[]))
+}
+/* Suggestions en un clic sous les champs, pour remplir sans réfléchir. */
+const RD_CHIPS={
+ 'jingle.title':['Générique de début','Générique de fin','Virgule sonore','Avant la pause','Retour de pause','Transition entre sujets'],
+ 'jingle.detail':['Dynamique et moderne','Sobre et élégant','Festif','Spécial Noël','Avec le nom de l’émission en voix off','Très court, 5 secondes'],
+ 'guest.detail':['Artiste','Auteur','Autrice','Comédien','Comédienne','Chroniqueur','Chroniqueuse'],
+ 'phone.detail':['Auditeur','Auditrice','Correspondant','Correspondante','Spécialiste'],
+ 'stage.tech':['Micro main','Micro casque','Deux micros','Instrumental à lancer','Instrument branché','A cappella'],
+ 'media.title':['Extrait vidéo','Bande-annonce','Clip musical','Reportage','Interview enregistrée'],
+ 'plateau.title':['Questions des auditeurs','Débat en plateau','Coup de cœur des invités','Réactions'],
+ 'pause.detail':['On se retrouve dans quelques instants','Restez avec nous','La suite dans un instant','Pause musicale'],
+ 'recap.detail':['Dates et lieux','Infos pratiques','Où les retrouver','Agenda culturel']
+};
+const RD_JINGLE_MODES=[['usual','Jingle habituel'],['own','Mon jingle'],['request','Jingle spécial à créer']];
+function rdChips(list,pick,label){return rdEl('div',{class:'rd-chips',role:'group','aria-label':label},...list.map(v=>rdEl('button',{type:'button',class:'rd-chip',text:v,onclick:()=>pick(v)})))}
+function rdInput(s,k,label,ph,li,wide=false){
+ const input=k==='link'?rdEl('input',{type:'url',inputmode:'url',autocomplete:'off',spellcheck:'false',value:s.link||'',maxLength:2048,placeholder:ph,oninput:e=>{s.link=e.target.value.trim();rdMediaState(li,s);rdChanged()}})
+  :rdEl('input',{value:s[k]||'',maxLength:k==='title'?80:k==='tech'?160:120,placeholder:ph,oninput:e=>{s[k]=e.target.value;rdChanged()}});
+ const chips=RD_CHIPS[s.type+'.'+k];
+ return rdEl('div',{class:'rd-fwrap'+(k==='link'||wide||chips?' rd-span-all':'')},rdEl('label',{class:'rd-field'},label,input),chips?rdChips(chips,v=>{const nv=k==='tech'?((s.tech||'').split(' · ').includes(v)?s.tech:[(s.tech||'').trim(),v].filter(Boolean).join(' · ')):v;input.value=nv;s[k]=nv;rdChanged();input.focus()},'Suggestions rapides'):null)
+}
+function rdSegFields(s,li){
+ if(s.type==='jingle'){
+  const box=rdEl('div',{class:'rd-seg-fields'});
+  const draw=()=>{const mode=s.mode||'usual';box.replaceChildren(...[
+   rdInput(s,'title','Moment','Ex. : Générique de début',li,true),
+   rdEl('div',{class:'rd-fwrap rd-span-all'},rdEl('div',{class:'rd-field',id:'rdjm-'+s.id,text:'Quel jingle ?'}),rdEl('div',{class:'rd-modes',role:'radiogroup','aria-labelledby':'rdjm-'+s.id},...RD_JINGLE_MODES.map(([v,l])=>rdEl('button',{type:'button',role:'radio','aria-checked':String(mode===v),class:'rd-mode',text:l,onclick:()=>{if((s.mode||'usual')===v)return;s.mode=v;draw();rdChanged();box.querySelector('.rd-mode[aria-checked="true"]').focus()}})))),
+   mode==='own'?rdInput(s,'link','Lien de ton jingle','Lien YouTube, Drive, WeTransfer, SoundCloud…',li):null,
+   mode==='own'?rdEl('div',{class:'rd-media rd-span-all'}):null,
+   mode==='request'?rdInput(s,'detail','Le jingle souhaité','Ex. : ambiance festive, avec le nom de l’émission',li,true):null].filter(Boolean));
+   rdMediaState(li,s)};
+  draw();return box
+ }
+ const f=RD_FIELDS[s.type];if(!f.length)return null;
+ return rdEl('div',{class:'rd-seg-fields'},...f.map(([k,label,ph])=>rdInput(s,k,label,ph,li)),s.type==='media'||s.type==='stage'?rdEl('div',{class:'rd-media rd-span-all'}):null)
+}
+function rdRenderList(){$('rdList').replaceChildren(...rd.segments.map(rdSegItem));[...$('rdList').children].forEach((li,i)=>rdMediaState(li,rd.segments[i]));rdRefresh()}
 function rdFlash(id,selector){
  const li=document.querySelector('.rd-seg[data-id="'+CSS.escape(id)+'"]');if(!li)return;
  li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash');li.addEventListener('animationend',()=>li.classList.remove('flash'),{once:true});
@@ -966,12 +1049,15 @@ function rdRemove(id){
  const i=rd.segments.findIndex(s=>s.id===id),[gone]=rd.segments.splice(i,1);rdRenderList();rdSave();
  rdToast('Séquence « '+(gone.title||RUNDOWN_TYPES[gone.type].name)+' » supprimée.',()=>{rd.segments.splice(i,0,gone);rdRenderList();rdSave();rdFlash(gone.id)})
 }
-function rdAdd(type){
- const s={id:uid(),type,title:'',detail:'',notes:'',minutes:RUNDOWN_TYPES[type].minutes};
- const end=rd.segments.findIndex(x=>x.type==='end');
- const at=type==='opening'?0:type!=='end'&&end>=0?end:rd.segments.length;
- rd.segments.splice(at,0,s);rdRenderList();rdSave();rdFlash(s.id)
+function rdNewSeg(type,more={}){return {id:uid(),type,title:'',detail:'',notes:'',link:'',tech:'',minutes:RUNDOWN_TYPES[type].minutes,...(type==='jingle'?{mode:'usual'}:{}),...more}}
+function rdAdd(type){rdAddMany([rdNewSeg(type)])}
+// Ajout avant le générique de fin (l’ouverture en tête), puis la nouvelle séquence s’allume et prend le focus.
+function rdAddMany(list){
+ const end=rd.segments.findIndex(x=>x.type==='end'),first=list[0].type;
+ const at=first==='opening'?0:first!=='end'&&end>=0?end:rd.segments.length;
+ rd.segments.splice(at,0,...list);rdRenderList();rdSave();rdFlash(list[0].id)
 }
+const RD_BLOCKS=[['Pause avec jingles',()=>[rdNewSeg('jingle',{title:'Avant la pause'}),rdNewSeg('pause'),rdNewSeg('jingle',{title:'Retour de pause'})]],['Interview',()=>[rdNewSeg('guest'),rdNewSeg('topic',{minutes:10})]],['Séquence vidéo',()=>[rdNewSeg('jingle',{title:'Transition entre sujets'}),rdNewSeg('media')]],['Live sur scène',()=>[rdNewSeg('jingle',{title:'Transition entre sujets'}),rdNewSeg('stage')]],['Appel d’auditeur',()=>[rdNewSeg('phone',{detail:'Auditeur'})]]];
 /* Horaires, numéros des sujets, résumé, liste de vérification : tout ce qui dépend du contenu, sans reconstruire les champs. */
 function rdRefresh(){
  const t=rundownTimes(rd.start,rd.segments),items=$('rdList').children,labels=[];let topic=0,off=0;
@@ -985,7 +1071,9 @@ function rdRefresh(){
   li.querySelector('.rd-up').disabled=i===0;li.querySelector('.rd-down').disabled=i===rd.segments.length-1;
   const hint=s.type==='tour'?(names.length?'Un synthé pour chaque personne : '+names.join(', ')+'.':'Ajoute l’animation et les invités à l’étape 2 : chacun aura son synthé.')
    :s.type==='end'?'Générique avec les crédits'+(host?' : Présentation '+host:'')+(rd.credit.trim()?', Réalisation '+rd.credit.trim():'')+'.'
-   :s.type==='media'?'Pas de visuel créé : la régie lance le média.':s.type==='opening'&&rd.special.trim()?'Édition spéciale : le carton passe en doré.':'';
+   :s.type==='jingle'?({own:'La régie récupère ton jingle avec ce lien.',request:'La régie crée ce jingle avant l’émission : préviens-la assez tôt.'}[s.mode]||'La régie lance le jingle habituel de l’émission.')
+   :s.type==='stage'?'Un synthé « En live » est créé pour l’artiste ; la régie prépare le son.'
+   :s.type==='media'?'Pas de visuel créé : la régie récupère la vidéo en MP4 avec le convertisseur, puis la lance.':s.type==='opening'&&rd.special.trim()?'Édition spéciale : le carton passe en doré.':'';
   const p=li.querySelector('.rd-hint');p.textContent=hint;p.hidden=!hint
  });
  // Résumé latéral.
@@ -997,6 +1085,10 @@ function rdRefresh(){
  $('rdRun').replaceChildren(...labels.map(({s,label,at},i)=>{const w=t.rows[i].minutes/scale*100,name=label+(s.title.trim()?' · '+s.title.trim():'');
   return rdEl('button',{type:'button',class:'rd-run-seg rd-t-'+s.type,style:'width:'+w+'%',title:at+' · '+name+' · '+s.minutes+' min','aria-label':at+', '+name+', '+s.minutes+' minutes',onclick:()=>rdFlash(s.id)},w>=6?rdEl('span',{text:label}):null,w>=9?rdEl('small',{text:at}):null)}));
  $('rdTargetMark').style.left=Math.min(100,rd.target/scale*100)+'%';
+ // Frise compacte, collée en haut quand la grande frise sort de l’écran.
+ $('rdMiniRun').replaceChildren(...labels.map(({s,label,at},i)=>{const w=t.rows[i].minutes/scale*100;return rdEl('button',{type:'button',tabindex:'-1',class:'rd-run-seg rd-t-'+s.type,style:'width:'+w+'%',title:at+' · '+label+(s.title.trim()?' · '+s.title.trim():''),onclick:()=>rdFlash(s.id)},w>=7?rdEl('span',{text:label}):null)}));
+ $('rdMiniTarget').style.left=Math.min(100,rd.target/scale*100)+'%';
+ $('rdMiniClock').textContent=(rd.start?'Fin '+t.end.replace(':','h'):t.duration)+(over>0?' · +'+over+' min':'');$('rdMiniClock').classList.toggle('over',over>0);
  const dt=$('rdDurText');dt.classList.toggle('over',over>0);
  dt.textContent=t.duration+' sur '+(rd.target>=60?Math.floor(rd.target/60)+' h'+(rd.target%60?' '+rdTwo(rd.target%60):''):rd.target+' min')+' prévues · '+(over>0?'dépasse de '+over+' min':over<0?'il reste '+(-over)+' min':'pile à l’heure');
  let scenes='';try{const b=buildRundown(rdForBuild());scenes=b.scenes.length+' scènes OBS seront créées par la régie.'}catch(e){scenes=e.message}
@@ -1007,6 +1099,9 @@ function rdRefresh(){
  checks.push(rd.date?{ok:true,text:'Le '+rdDateLabel(rd.date)+(rd.start?' à '+rd.start.replace(':','h'):'')}:{text:'Choisis la date de l’émission',go:()=>$('rdDate').focus()});
  checks.push(host?{ok:true,text:'Animation : '+host+(rd.guests.some(g=>g.name.trim())?' · '+rd.guests.filter(g=>g.name.trim()).length+' invité(s) en plateau':'')}:{text:'Indique qui anime l’émission',go:()=>$('rdHost').focus()});
  rd.segments.forEach(s=>{if(s.type==='topic')topic++;if(RD_NEEDS_TITLE[s.type]&&!s.title.trim())checks.push({text:(s.type==='topic'?'Sujet '+topic:RUNDOWN_TYPES[s.type].name)+' : '+RD_NEEDS_TITLE[s.type],go:()=>rdFlash(s.id)})});
+ rd.segments.forEach(s=>{if(s.type!=='jingle')return;const name='Jingle'+(s.title.trim()?' « '+s.title.trim()+' »':''),m=rdPlatform(s.link);if(s.mode==='own'&&!s.link)checks.push({text:name+' : colle le lien de ton jingle',go:()=>rdFlash(s.id,'input[type=url]')});else if(s.mode==='own'&&!rdLinkOk(s))checks.push({text:name+' : '+m.text,go:()=>rdFlash(s.id,'input[type=url]')});else if(s.mode==='request'&&!s.detail.trim())checks.push({text:name+' : décris le jingle souhaité',go:()=>rdFlash(s.id)})});
+ rd.segments.forEach(s=>{if(s.type!=='media')return;const m=rdPlatform(s.link);if(!s.link)checks.push({text:'Média'+(s.title.trim()?' « '+s.title.trim()+' »':'')+' : colle le lien de la vidéo',go:()=>rdFlash(s.id)});else if(!m.ok)checks.push({text:'Média : '+m.text,go:()=>rdFlash(s.id)})});
+ rdRenderMedias();
  if(!rd.segments.length)checks.push({text:'Ajoute des séquences au déroulé',go:()=>$('rdAddBar').querySelector('button').focus()});
  else if(over>0)checks.push({text:'Le déroulé dépasse la durée prévue de '+over+' min',go:()=>$('rdTarget').focus()});
  else checks.push({ok:true,text:rd.segments.length+' séquences · '+t.duration});
@@ -1032,14 +1127,14 @@ function rdBuildSheet(r=rd){
  const rows=r.segments.map((s,i)=>{
   if(s.type==='topic')topic++;
   const label=RUNDOWN_TYPES[s.type].name+(s.type==='topic'?' '+topic:''),obs=built?.refs?.[i]?.map(n=>rdTwo(n+1)).join(', ')||'—';
-  return rdEl('tr',{},rdEl('td',{text:t.rows[i].at||'—'}),rdEl('td',{text:s.minutes+' min'}),rdEl('td',{},rdEl('strong',{text:label+(s.title.trim()?' · '+s.title.trim():'')}),s.detail.trim()?rdEl('div',{class:'detail',text:s.detail.trim()}):null),rdEl('td',{text:s.notes.trim()}),rdEl('td',{text:obs}))
+  return rdEl('tr',{},rdEl('td',{text:t.rows[i].at||'—'}),rdEl('td',{text:s.minutes+' min'}),rdEl('td',{},rdEl('strong',{text:label+(s.title.trim()?' · '+s.title.trim():'')}),s.detail.trim()&&s.type!=='jingle'?rdEl('div',{class:'detail',text:s.detail.trim()}):null,s.type==='media'&&s.link?rdEl('div',{class:'detail',text:s.link}):null,s.type==='stage'?rdEl('div',{class:'detail',text:[s.tech.trim()&&'Besoins : '+s.tech.trim(),s.link&&'Instrumental : '+s.link].filter(Boolean).join(' · ')}):null,s.type==='jingle'?rdEl('div',{class:'detail',text:s.mode==='own'?'Jingle fourni : '+s.link:s.mode==='request'?'Jingle spécial à créer : '+s.detail.trim():'Jingle habituel'}):null),rdEl('td',{text:s.notes.trim()}),rdEl('td',{text:obs}))
  });
- $('printSheet').replaceChildren(
+ $('printSheet').replaceChildren(...[
   rdEl('h1',{text:'Conducteur — '+(r.name||'Émission')+(r.special?' · '+r.special:'')}),
   rdEl('p',{class:'meta',text:[r.date&&rdDateLabel(r.date),r.start&&r.start.replace(':','h')+' → '+t.end.replace(':','h'),t.duration].filter(Boolean).join('  ·  ')}),
   team.length?rdEl('p',{class:'team'},rdEl('strong',{text:'À l’antenne : '}),team.join(' · ')):null,
   rdEl('table',{},rdEl('thead',{},rdEl('tr',{},...['Heure','Durée','Séquence','Notes régie','Scène OBS'].map(x=>rdEl('th',{text:x})))),rdEl('tbody',{},...rows)),
-  rdEl('footer',{text:'Arts Mada Studio TV · conducteur du '+new Date().toLocaleDateString('fr-FR')}))
+  rdEl('footer',{text:'Arts Mada Studio TV · conducteur du '+new Date().toLocaleDateString('fr-FR')})].filter(Boolean))
 }
 function rdPresetOptions(){const s=$('showPreset');if(!s)return;s.replaceChildren(rdEl('option',{value:'',text:'Choisir un modèle…'}),...rdPresets().filter(p=>p.name).map(p=>rdEl('option',{value:p.id,text:p.label+(p.custom?' (mon modèle)':'')})))}
 function rdRoute(){
@@ -1054,6 +1149,8 @@ function rdRoute(){
 document.querySelectorAll('#rundownView [data-k]').forEach(i=>i.addEventListener('input',()=>{rd[i.dataset.k]=i.dataset.k==='target'?clamp(Number(i.value),5,600):i.value;rdChanged();if(i.dataset.k==='name'||i.dataset.k==='date')rdRenderPick()}));
 $('rdForm').onsubmit=e=>e.preventDefault();
 $('rdAddGuest').onclick=rdAddGuest;
+$('rdBlocks').replaceChildren(rdEl('span',{text:'Blocs prêts'}),...RD_BLOCKS.map(([name,make])=>rdEl('button',{type:'button',text:'+ '+name,onclick:()=>rdAddMany(make())})));
+$('rdHostChips').replaceChildren(rdChips(['Présentatrice','Présentateur','Animatrice','Animateur','Journaliste'],v=>{$('rdHostRole').value=v;rd.hostRole=v;rdChanged()},'Suggestions rapides'));
 $('rdAddBar').replaceChildren(...RD_ORDER.map(type=>rdEl('button',{type:'button',class:'rd-t-'+type,onclick:()=>rdAdd(type),text:RUNDOWN_TYPES[type].name})));
 $('rdList').addEventListener('dragover',e=>{
  if(!rdDragId)return;e.preventDefault();const li=e.target.closest('.rd-seg');document.querySelectorAll('.rd-seg').forEach(x=>x.classList.remove('drop-before','drop-after'));
@@ -1105,6 +1202,61 @@ $('showPreset')?.addEventListener('change',e=>{
 let rdCur='';try{rdCur=localStorage.getItem(RD_CURRENT)}catch{}
 rd=rdAll.find(r=>r.id===rdCur)||rdAll[0]||rdNewOne();
 rdRenderAll();rdPresetOptions();
+if('IntersectionObserver' in window){const rdObs=new IntersectionObserver(([e])=>document.querySelector('.rd-nav').classList.toggle('mini',!e.isIntersecting),{rootMargin:'-64px 0px 0px 0px'});rdObs.observe(document.querySelector('.rd-run-box'))}
+/* IA : la demande contient notre format exact ; la réponse est vérifiée et prévisualisée avant de remplacer le conducteur. */
+const RD_AI_TYPES={jingle:'jingle ou générique. title = moment (ex. « Générique de début ») ; mode = "usual" (jingle habituel), "own" (link = lien du jingle fourni) ou "request" (detail = description du jingle à créer par la régie)',
+ opening:'carton d’ouverture de l’émission. detail = sous-titre facultatif',tour:'tour de table : présentation de l’animation et des invités (un synthé chacun). Pas de champ',
+ topic:'sujet. title = titre du sujet (obligatoire) ; detail = précision affichée à l’écran',guest:'arrivée d’un invité en cours d’émission. title = nom ; detail = fonction',
+ phone:'intervenant au téléphone. title = nom ; detail = fonction',stage:'scène live (quelqu’un chante ou joue). title = artiste ; detail = chanson ; link = instrumental facultatif ; tech = besoins techniques',
+ media:'vidéo ou média diffusé. link = lien de la vidéo ; title = ce que c’est',plateau:'échange en plateau. title = thème',pause:'pause. detail = message à l’écran',
+ recap:'« À retenir ». detail = infos à l’écran (dates, lieu…)',end:'générique de fin avec crédits. Pas de champ'};
+function rdAiPrompt(ask){
+ const {updated,id,...current}=rd;
+ return ['Tu prépares le conducteur d’une émission de Radio Arts Mada (radio et web TV), pour l’outil « Arts Mada Studio TV ».',
+  'Réponds UNIQUEMENT avec un objet JSON valide, sans texte avant ni après, de la forme :',
+  '{"type":"arts-mada-conducteur","version":1,"conducteur":{"name":"","special":"","date":"AAAA-MM-JJ","start":"HH:MM","target":60,"host":"","hostRole":"","guests":[{"name":"","role":""}],"segments":[{"type":"","title":"","detail":"","minutes":5,"notes":"","link":"","mode":"","tech":""}]}}',
+  '','Champs : name = nom de l’émission ; special = édition spéciale (facultatif) ; target = durée prévue en minutes ; host / hostRole = animation et sa fonction à l’écran ; guests = invités en plateau ; notes = note pour la régie (facultatif).',
+  'Types de séquence (champ "type") :',...Object.entries(RD_AI_TYPES).map(([k,v])=>'- "'+k+'" : '+v),
+  '','Règles :','- Séquences dans l’ordre de diffusion ; minutes entières ; la somme des minutes doit être proche de target.',
+  '- En général : jingle « Générique de début », opening, tour (s’il y a des invités)… puis jingle « Générique de fin » et end.',
+  '- N’invente ni nom, ni lien, ni fait : laisse "" ce qui n’est pas donné. Titres courts (80 caractères maximum), précisions de 120 caractères maximum.',
+  '- Garde les informations du conducteur actuel qui ne sont pas contredites par la demande.',
+  '','Conducteur actuel :',JSON.stringify(current),'','Demande :',ask.trim()||'(Complète le conducteur actuel de façon réaliste, sans inventer de noms.)'].join('\n')
+}
+// Réponse d’IA : bloc ```json, texte autour ou JSON brut ; on garde l’identité du conducteur actuel.
+function rdAiParse(text){
+ let s=String(text||'').replace(/```(?:json)?/gi,'');const a=s.indexOf('{'),b=s.lastIndexOf('}');
+ if(a<0||b<a)throw Error('Je ne trouve pas de JSON dans la réponse : demande à l’IA de répondre uniquement avec le JSON.');
+ let o;try{o=JSON.parse(s.slice(a,b+1))}catch{throw Error('Le JSON de la réponse est incomplet ou abîmé : redemande à l’IA, ou copie toute sa réponse.')}
+ const c=o&&typeof o==='object'&&o.conducteur&&typeof o.conducteur==='object'?o.conducteur:o;
+ if(!Array.isArray(c.segments)||!c.segments.length)throw Error('La réponse ne contient aucune séquence (« segments »).');
+ const ignored=c.segments.filter(x=>!RUNDOWN_TYPES[x?.type]).length;
+ const keep={tags:rd.tags,credit:rd.credit,look:rd.look,date:rd.date,start:rd.start,name:rd.name,host:rd.host,hostRole:rd.hostRole};
+ const merged={...keep,...Object.fromEntries(Object.entries(c).filter(([,v])=>v!==''&&v!=null)),id:rd.id,preset:rd.preset};
+ const r=rdNormalize(merged);if(!r.segments.length)throw Error('Aucune séquence reconnue dans la réponse.');
+ return {r,ignored}
+}
+let rdAiResult=null;
+function rdAiShow(){
+ const box=$('rdAiPreview');rdAiResult=null;$('rdAiApply').disabled=true;box.classList.remove('bad');
+ try{const {r,ignored}=rdAiParse($('rdAiReply').value),t=rundownTimes(r.start,r.segments);let topic=0;rdAiResult=r;
+  box.replaceChildren(rdEl('strong',{text:(r.name||'Émission sans nom')+' · '+r.segments.length+' séquences · '+t.duration+(r.guests.length?' · '+r.guests.length+' invité(s)':'')}),
+   rdEl('ol',{},...r.segments.map(s=>{if(s.type==='topic')topic++;return rdEl('li',{text:RUNDOWN_TYPES[s.type].name+(s.type==='topic'?' '+topic:'')+(s.title?' · '+s.title:'')+' ('+s.minutes+' min)'})})),
+   ...(ignored?[rdEl('p',{text:ignored+' séquence(s) d’un type inconnu ignorée(s).'})]:[]));
+  $('rdAiApply').disabled=false}
+ catch(e){box.classList.add('bad');box.replaceChildren(rdEl('strong',{text:'Réponse inutilisable'}),document.createTextNode(e.message))}
+}
+$('rdAiOpen').onclick=()=>{$('rdAiPrompt').value=rdAiPrompt($('rdAiAsk').value);$('rdAi').showModal();$('rdAiAsk').focus()};
+$('rdAiAsk').addEventListener('input',()=>$('rdAiPrompt').value=rdAiPrompt($('rdAiAsk').value));
+$('rdAiCopy').onclick=async()=>{const t=rdAiPrompt($('rdAiAsk').value);$('rdAiPrompt').value=t;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{}
+ if(!ok){$('rdAiPrompt').closest('details').open=true;$('rdAiPrompt').select()}
+ $('rdAiCopy').textContent=ok?'✓ Demande copiée':'Copie la demande ci-dessous';setTimeout(()=>$('rdAiCopy').textContent='Copier la demande',2500)};
+$('rdAiReply').addEventListener('input',()=>{rdAiResult=null;$('rdAiApply').disabled=true;$('rdAiPreview').replaceChildren()});
+$('rdAiReply').addEventListener('paste',()=>setTimeout(rdAiShow,0));
+$('rdAiCheck').onclick=rdAiShow;
+$('rdAiClose').onclick=$('rdAiCancel').onclick=()=>$('rdAi').close();
+$('rdAiApply').onclick=()=>{if(!rdAiResult)return;const before=structuredClone(rd);rdOpen(rdAiResult);$('rdAi').close();$('rdAiReply').value='';$('rdAiPreview').replaceChildren();
+ rdToast('Conducteur créé avec l’IA : relis-le avant de l’envoyer.',()=>rdOpen(before))};
 addEventListener('hashchange',rdRoute);rdRoute();
 $('brandLogo').src=ARTS_MADA_LOGO;loadImage(ARTS_MADA_LOGO).then(redraw).catch(()=>msg('Logo officiel non chargé.'));refresh();tick();renderLibrary().then(migrateLegacy).then(renderLibrary).catch(()=>msg('Bibliothèque locale indisponible.'));
 </script>
