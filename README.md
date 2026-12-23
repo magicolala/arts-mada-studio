@@ -54,3 +54,11 @@ Le [guide Web](documentation.html) couvre la préparation d'une émission, la tr
 Six styles procéduraux (Dégradé premium, Ondes radio, Rubans TV, Lumières studio, Poussière cinéma, Grille newsroom), quatre palettes, base et accents éditables, vitesse, intensité, transparence, fondu et aperçu temps réel. Trois nouveaux modèles : Générique animé, Attente animée, Synthé animé. Le bouton + Fond animé insère un fond plein écran en arrière-plan ; les synthés, titres, textes et défilants disposent aussi d'une animation intégrée au calque. Les animations sont rendues localement avec un objectif de 30 images/seconde, dans les HTML autonomes et le pack OBS ; PNG fixe. Le schéma JSON v3 est rétrocompatible (champs additionnels), le PDF V3 initial reste disponible, le guide Web détaille V3.1.
 
 Les tests vérifient les six animations, le gel à 0 %, l'alpha composité et la conservation des paramètres dans le JSON et le HTML généré.
+
+## V3.2 — Assistant d’émission
+
+Le bouton **✨ Assistant d’émission** crée toutes les scènes d’une émission en une fois : nom de l’émission, animateur ou animatrice, invités et chroniqueurs (un par ligne, « Nom ; fonction »), habillage fixe ou animé, style des synthés, scènes voulues et texte du défilant facultatif. Les scènes arrivent dans la bibliothèque dans l’ordre de diffusion : générique, attente, direct, un synthé par personne, défilant, interruption, fin.
+
+Chaque scène reste modifiable et, enregistrée, reste rattachée à son émission. Dans le Pack OBS, le contenu « Émission : … » exporte uniquement les scènes de cette émission, dans l’ordre. Relancer l’assistant avec le même nom d’émission propose de remplacer ses anciennes scènes. Le formulaire garde la dernière émission en mémoire dans le navigateur : la semaine suivante, il suffit de changer les invités.
+
+`node test-show.mjs` (Playwright et Chromium) vérifie le parcours complet ; `node test-obs.cjs` couvre la lecture des invités, la génération des scènes et l’export par émission.

@@ -12,7 +12,7 @@ const head=source.slice(0,source.indexOf('const imageCache='));
 const animated=source.slice(source.indexOf('function safeJSON('),source.indexOf("$('html').onclick="));
 const clean=source.slice(source.indexOf('function cleanProject('),source.indexOf('let db,library='));
 const obs=source.slice(source.indexOf('function obsUuid('),source.indexOf("$('obsExport').onclick="));
-vm.runInContext(head+'\n'+animated+'\n'+clean+'\n'+obs+'\nthis.api={renderScene,templates,lower,layer,ticker,motionLayer,MOTION_STYLES,motionActive,officialLogo,ARTS_MADA_LOGO,buildOBSCollection,normalizedFolder,makeArchive,animatedHTML,cleanProject,collectOBSProjects,windowsRelocator,runOBSExport};',ctx);
+vm.runInContext(head+'\n'+animated+'\n'+clean+'\n'+obs+'\nthis.api={renderScene,templates,lower,layer,ticker,motionLayer,MOTION_STYLES,motionActive,officialLogo,ARTS_MADA_LOGO,buildOBSCollection,normalizedFolder,makeArchive,animatedHTML,cleanProject,collectOBSProjects,windowsRelocator,runOBSExport,parsePeople,buildShow,showKey};',ctx);
 const api=ctx.api;
 (async()=>{
  assert.equal(api.normalizedFolder('C:\\ArtsMada\\Test'),'C:/ArtsMada/Test');assert.equal(api.normalizedFolder('/home/obs/test'),'/home/obs/test');assert.throws(()=>api.normalizedFolder('relative'));assert.throws(()=>api.normalizedFolder('C:\\ArtsMada\\..\\test'));
@@ -54,6 +54,23 @@ const api=ctx.api;
  ctx.project=project;ctx.savedId=null;ctx.checklistText=()=> '[ ] Test checklist';
  ctx.download=async (blob,name)=>{archive=blob;assert.ok(name.endsWith('.zip'))};
  await api.runOBSExport();assert.ok(archive,controls.obsStatus.textContent);fs.writeFileSync('/tmp/artsmada-obs-test.zip',Buffer.from(await archive.arrayBuffer()));
+ // Assistant d’émission : lecture des invités, ordre et contenu des scènes, pack limité à l’émission.
+ assert.deepEqual(JSON.parse(JSON.stringify(api.parsePeople('Rabah Bahloul ; Directeur\n\n  Jean-Louis Durand - Écrivain\nJudith Brunel, Chroniqueuse, juriste\nPatrick Moles'))),[{name:'Rabah Bahloul',role:'Directeur'},{name:'Jean-Louis Durand',role:'Écrivain'},{name:'Judith Brunel',role:'Chroniqueuse, juriste'},{name:'Patrick Moles',role:''}]);
+ assert.throws(()=>api.buildShow({name:'  ',scenes:['opening']}),/nom de l’émission/);
+ assert.throws(()=>api.buildShow({name:'Test',scenes:['bands']}),/au moins une personne/);
+ const show=api.buildShow({name:'Les Rendez-vous  du mystère',host:'Emma Leroy',guests:'Rabah Bahloul ; Directeur\nJudith Brunel ; Chroniqueuse juridique',look:'static',bandStyle:'minimal',ticker:'Chaque samedi à 14 h',scenes:['opening','waiting','direct','bands','pause','end']});
+ assert.equal(show.key,'les rendez-vous du mystère');
+ assert.deepEqual(JSON.parse(JSON.stringify(show.scenes.map(s=>s.name.split(' · ')[1]))),['01 Générique','02 Attente','03 Direct','04 Synthé Emma Leroy','05 Synthé Rabah Bahloul','06 Synthé Judith Brunel','07 Défilant','08 Interruption','09 Fin']);
+ const hostBand=show.scenes[3].layers[0];assert.equal(hostBand.type,'band');assert.equal(hostBand.text,'EMMA LEROY');assert.equal(hostBand.sub,'Présentation');assert.equal(hostBand.show,'Les Rendez-vous du mystère');assert.equal(hostBand.style,'minimal');
+ assert.equal(show.scenes[0].layers.at(-1).text,'LES RENDEZ-VOUS DU MYSTÈRE');assert.equal(show.scenes[6].layers[0].type,'ticker');
+ for(const s of show.scenes){const p=api.cleanProject(s);api.renderScene(c,p,0,images);assert.ok(p.layers.some(l=>!l.hidden),s.name)}
+ const animatedShow=api.buildShow({name:'Ici on en parle',guests:'Anne Martin ; Autrice',look:'motion',scenes:['opening','bands']});
+ assert.equal(animatedShow.scenes[0].layers[0].type,'motion');assert.equal(animatedShow.scenes[1].layers[0].motionStyle,'waves');assert.equal(animatedShow.scenes.length,2);
+ const records=show.scenes.map((p,i)=>({id:'s'+i,show:{id:show.key,name:show.show,order:i},project:api.cleanProject(p)})).reverse();
+ const edited={...records.at(-1).project,name:'Générique retouché'};
+ const picked=api.collectOBSProjects('show:'+show.key,[...records,{id:'other',project:{name:'Autre',layers:[api.lower()]}}],edited,'s0');
+ assert.equal(picked.length,9);assert.equal(picked[0].name,'Générique retouché');assert.ok(picked[1].name.endsWith('02 Attente'));assert.ok(picked.every(p=>p.name!=='Autre'));
+ assert.throws(()=>api.collectOBSProjects('show:inconnue',records,edited,null),/plus de scène/);
  console.log(controls.obsStatus.textContent);
- console.log('PASS : six animations, gel à 0 %, alpha global et intégré, sauvegarde JSON, HTML autonome, référence UUID et ZIP.');
+ console.log('PASS : six animations, gel à 0 %, alpha global et intégré, sauvegarde JSON, HTML autonome, référence UUID, ZIP et assistant d’émission.');
 })().catch(err=>{console.error(err);process.exit(1)});
