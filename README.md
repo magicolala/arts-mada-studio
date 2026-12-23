@@ -84,3 +84,12 @@ Le résumé à droite montre en direct le début et la fin, la durée par rappor
 Côté régie, le lien reçu ouvre le conducteur ; « Créer les scènes » produit les scènes dans l’ordre de diffusion, avec l’habillage choisi, et présélectionne le pack OBS de l’émission. Les modèles sont aussi proposés dans l’assistant d’émission.
 
 `node test-rundown.mjs` rejoue le parcours complet, de l’animatrice à la régie.
+
+### Médias, jingles, scène live et suggestions
+
+- **Média** : on colle le lien (YouTube, Instagram, TikTok, Facebook, LinkedIn, Dailymotion, Pinterest). La plateforme est reconnue tout de suite ; « Convertir en MP4 » ouvre l’extracteur Arts Mada avec le lien prérempli en 1080p (il reste à cocher la case des droits). Spotify et les sites non pris en charge sont signalés.
+- **Jingle** : jingle habituel, jingle fourni par lien (YouTube, Drive, WeTransfer, SoundCloud…) ou jingle spécial à demander à la régie avec un descriptif. Le modèle « Ici on en parle » inclut les génériques de début et de fin.
+- **Scène live** : artiste, chanson, instrumental ou playback, besoins techniques cumulables ; un synthé « En live : « chanson » » est créé.
+- **Suggestions en un clic** sous les champs (moment du jingle, ambiance, fonction, message de pause…) et **blocs prêts** (pause avec jingles, interview, séquence vidéo, live sur scène, appel d’auditeur).
+- **Frise collante** : en faisant défiler, une frise compacte reste en haut avec l’heure de fin et le dépassement éventuel.
+- Côté régie, « Médias et scènes OBS » liste ce qu’il faut récupérer et les jingles à créer.
