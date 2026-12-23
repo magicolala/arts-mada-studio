@@ -54,3 +54,19 @@ Le [guide Web](documentation.html) couvre la préparation d'une émission, la tr
 Six styles procéduraux (Dégradé premium, Ondes radio, Rubans TV, Lumières studio, Poussière cinéma, Grille newsroom), quatre palettes, base et accents éditables, vitesse, intensité, transparence, fondu et aperçu temps réel. Trois nouveaux modèles : Générique animé, Attente animée, Synthé animé. Le bouton + Fond animé insère un fond plein écran en arrière-plan ; les synthés, titres, textes et défilants disposent aussi d'une animation intégrée au calque. Les animations sont rendues localement avec un objectif de 30 images/seconde, dans les HTML autonomes et le pack OBS ; PNG fixe. Le schéma JSON v3 est rétrocompatible (champs additionnels), le PDF V3 initial reste disponible, le guide Web détaille V3.1.
 
 Les tests vérifient les six animations, le gel à 0 %, l'alpha composité et la conservation des paramètres dans le JSON et le HTML généré.
+
+## V3.2 — Assistant d’émission et habillage Magazine
+
+Le bouton **✨ Assistant d’émission** reprend le principe du conducteur d’« Ici on en parle » : on remplit l’émission, l’édition spéciale éventuelle, l’animateur ou l’animatrice, les invités et chroniqueurs, les intervenants au téléphone et les sujets du jour (une ligne chacun, « Nom ; fonction » ou « Sujet ; précision »), les rubriques du bandeau et la réalisation technique. Toutes les scènes sont créées d’un coup dans la bibliothèque, dans l’ordre de diffusion : ouverture, plateau avec bandeau, un synthé par personne, un plateau « au téléphone » par intervenant, un carton par sujet, défilant facultatif, à retenir, pause, générique de fin avec crédits. Attente et carton « En direct » restent disponibles.
+
+**Habillage Magazine** (par défaut, fixe ou animé), dans l’esprit du kit « Ici on en parle » :
+- carton plein écran : fond anthracite, pans diagonaux, filet d’accent, signature Arts Mada ; l’édition spéciale passe l’accent en doré ;
+- bandeau permanent : logo rond, nom de l’émission, « Avec … », bloc rubriques ; reflet sur le logo toutes les 45 s en version animée ;
+- synthé en deux cartouches (nom, fonction), largeur ajustée au texte ;
+- badge « EN LIGNE au téléphone » avec ondes animées dans les HTML.
+
+Ces styles sont aussi disponibles comme modèles (Carton magazine, Plateau magazine, Au téléphone) et dans l’inspecteur. L’habillage classique reste proposé.
+
+Chaque scène reste modifiable et, enregistrée, reste rattachée à son émission. Dans le Pack OBS, le contenu « Émission : … » exporte uniquement les scènes de cette émission, dans l’ordre. Relancer l’assistant avec le même nom propose de remplacer les anciennes scènes. Le formulaire garde la dernière émission en mémoire dans le navigateur.
+
+`node test-show.mjs` (Playwright et Chromium) vérifie le parcours complet ; `node test-obs.cjs` couvre la lecture des lignes, le conducteur, les rendus Magazine et l’export par émission.
