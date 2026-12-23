@@ -70,3 +70,17 @@ Ces styles sont aussi disponibles comme modèles (Carton magazine, Plateau magaz
 Chaque scène reste modifiable et, enregistrée, reste rattachée à son émission. Dans le Pack OBS, le contenu « Émission : … » exporte uniquement les scènes de cette émission, dans l’ordre. Relancer l’assistant avec le même nom propose de remplacer les anciennes scènes. Le formulaire garde la dernière émission en mémoire dans le navigateur.
 
 `node test-show.mjs` (Playwright et Chromium) vérifie le parcours complet ; `node test-obs.cjs` couvre la lecture des lignes, le conducteur, les rendus Magazine et l’export par émission.
+
+## V3.3 — Conducteur pour l’animateur et modèles d’émission
+
+Le bouton **Conducteur** (ou le lien direct `…/arts-mada-studio/#conducteur`, à donner aux animateurs) ouvre un formulaire guidé en 4 étapes :
+1. **L’émission** : choisir un modèle (« Ici on en parle », « Nouvelle émission » ou ses propres modèles), la date, l’heure de début, l’édition spéciale et la durée prévue.
+2. **À l’antenne** : animation et invités en plateau (Entrée passe à la ligne suivante).
+3. **Le déroulé** : séquences ajoutées en un clic (ouverture, tour de table, sujet, invité, téléphone, média, plateau, pause, à retenir, fin), réordonnées par glisser-déposer ou par flèches, durées en ± 1 min ; les horaires se calculent seuls, et chaque séquence peut recevoir une note pour la régie.
+4. **C’est prêt ?** : une liste signale ce qui manque (un clic y mène). Ensuite : envoyer à la régie (un lien qui contient tout le conducteur, ou un fichier), imprimer ou faire un PDF (horaires, notes et numéros des scènes OBS), préparer la semaine suivante (même équipe et même déroulé, sujets à remplir), enregistrer comme modèle.
+
+Le résumé à droite montre en direct le début et la fin, la durée par rapport à la durée prévue et le nombre de scènes OBS. Tout s’enregistre automatiquement dans le navigateur ; « Mes conducteurs » permet de revenir à un ancien conducteur. Une suppression peut toujours être annulée.
+
+Côté régie, le lien reçu ouvre le conducteur ; « Créer les scènes » produit les scènes dans l’ordre de diffusion, avec l’habillage choisi, et présélectionne le pack OBS de l’émission. Les modèles sont aussi proposés dans l’assistant d’émission.
+
+`node test-rundown.mjs` rejoue le parcours complet, de l’animatrice à la régie.
