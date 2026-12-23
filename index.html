@@ -27,19 +27,26 @@
 </div>
 <section class="panel bottom"><div class="panel-body"><details class="details"><summary>Importer dans OBS Studio</summary><p><strong>PNG :</strong> Sources → + → Image → sélectionner le PNG exporté. Transformer → Ajuster à l’écran. Le damier de l’aperçu n’apparaît pas dans le fichier.</p><p><strong>HTML animé :</strong> Sources → + → Navigateur → Fichier local → sélectionner le HTML. Largeur 1920, hauteur 1080. Cocher « Actualiser le navigateur lorsque la scène devient active ». Les images intégrées et le défilement fonctionnent sans connexion.</p><p>Placer les sources graphiques au-dessus de la caméra. Rien n'est envoyé automatiquement à l’antenne.</p></details></div></section>
 <dialog class="show-dialog" id="showDialog" aria-labelledby="showTitle"><form id="showForm" novalidate>
-<h2 id="showTitle">Assistant d’émission</h2><p class="lead">Remplis l’essentiel : toutes les scènes de l’émission sont créées d’un coup dans la bibliothèque, dans l’ordre de diffusion. Tu pourras ensuite retoucher chacune d’elles.</p>
-<label class="field">Nom de l’émission<input id="showName" maxlength="60" placeholder="Les Rendez-vous du mystère" autocomplete="off"></label>
+<h2 id="showTitle">Assistant d’émission</h2><p class="lead">Le principe du conducteur d’« Ici on en parle » : remplis l’essentiel, toutes les scènes de l’émission sont créées d’un coup, dans l’ordre de diffusion. Tu pourras ensuite retoucher chacune d’elles.</p>
+<div class="grid2"><label class="field">Nom de l’émission<input id="showName" maxlength="60" placeholder="Ici on en parle" autocomplete="off"></label><label class="field">Édition spéciale, facultatif<input id="showSpecial" maxlength="60" placeholder="Spéciale Noël" autocomplete="off"></label></div>
 <div class="grid2"><label class="field">Animateur ou animatrice<input id="showHost" maxlength="60" placeholder="Prénom Nom" autocomplete="off"></label><label class="field">Sa fonction<input id="showHostRole" maxlength="80" placeholder="Présentation" autocomplete="off"></label></div>
-<label class="field">Invités et chroniqueurs, un par ligne<textarea id="showGuests" rows="5" maxlength="3000" placeholder="Rabah Bahloul ; Directeur de Radio Arts Mada&#10;Judith Brunel ; Chroniqueuse juridique"></textarea></label>
-<p class="show-hint">Sépare le nom et la fonction par un point-virgule, une virgule ou un tiret entouré d’espaces.</p>
-<div class="grid2"><label class="field">Habillage<select id="showLook"><option value="static">Fixe, sobre</option><option value="motion">Animé, fonds en mouvement</option></select></label><label class="field">Style des synthés<select id="showBandStyle"><option value="classic">Signature</option><option value="minimal">Minimal</option><option value="diagonal">Dynamique</option></select></label></div>
+<label class="field">Invités et chroniqueurs, un par ligne<textarea id="showGuests" rows="4" maxlength="3000" placeholder="Rabah Bahloul ; Président et fondateur d’Arts Mada&#10;Judith Brunel ; Chroniqueuse juridique"></textarea></label>
+<label class="field">Au téléphone, facultatif<textarea id="showPhone" rows="2" maxlength="1500" placeholder="Jean-Louis Triebe ; Intervention téléphonique"></textarea></label>
+<label class="field">Sujets du jour, dans l’ordre<textarea id="showTopics" rows="4" maxlength="3000" placeholder="Bonnes résolutions&#10;Vitraux de Notre-Dame ; Claire Tabouret et l’atelier Simon-Marq"></textarea></label>
+<p class="show-hint">Une ligne par personne ou par sujet. Sépare le nom et la fonction, ou le sujet et sa précision, par un point-virgule, une virgule ou un tiret entouré d’espaces.</p>
+<div class="grid2"><label class="field">Rubriques du bandeau<input id="showTags" maxlength="80" placeholder="Culture / Société / Actualité" autocomplete="off"></label><label class="field">Réalisation technique, pour le générique<input id="showCredit" maxlength="80" placeholder="Prénom Nom" autocomplete="off"></label></div>
+<div class="grid2"><label class="field">Habillage<select id="showLook"><option value="magazine">Magazine, esprit « Ici on en parle »</option><option value="magazine-motion">Magazine animé</option><option value="static">Classique</option><option value="motion">Classique animé</option></select></label><label class="field" id="showBandStyleWrap">Style des synthés<select id="showBandStyle"><option value="classic">Signature</option><option value="minimal">Minimal</option><option value="diagonal">Dynamique</option></select></label></div>
 <fieldset class="show-scenes"><legend>Scènes à créer</legend>
-<label class="check-row"><input type="checkbox" name="showScene" value="opening" checked><span>Générique d’ouverture</span></label>
-<label class="check-row"><input type="checkbox" name="showScene" value="waiting" checked><span>Attente avant le direct</span></label>
-<label class="check-row"><input type="checkbox" name="showScene" value="direct" checked><span>Direct</span></label>
+<label class="check-row"><input type="checkbox" name="showScene" value="opening" checked><span>Ouverture</span></label>
+<label class="check-row"><input type="checkbox" name="showScene" value="plateau" checked><span>Plateau avec bandeau</span></label>
 <label class="check-row"><input type="checkbox" name="showScene" value="bands" checked><span>Un synthé par personne</span></label>
-<label class="check-row"><input type="checkbox" name="showScene" value="pause" checked><span>Interruption</span></label>
-<label class="check-row"><input type="checkbox" name="showScene" value="end" checked><span>Fin / crédits</span></label>
+<label class="check-row"><input type="checkbox" name="showScene" value="phone" checked><span>Intervenants au téléphone</span></label>
+<label class="check-row"><input type="checkbox" name="showScene" value="topics" checked><span>Un carton par sujet</span></label>
+<label class="check-row"><input type="checkbox" name="showScene" value="recap" checked><span>À retenir</span></label>
+<label class="check-row"><input type="checkbox" name="showScene" value="pause" checked><span>Pause</span></label>
+<label class="check-row"><input type="checkbox" name="showScene" value="end" checked><span>Générique de fin</span></label>
+<label class="check-row"><input type="checkbox" name="showScene" value="waiting"><span>Attente avant le direct</span></label>
+<label class="check-row"><input type="checkbox" name="showScene" value="direct"><span>Carton « En direct »</span></label>
 </fieldset>
 <label class="field">Texte du défilant, facultatif<input id="showTicker" maxlength="300" placeholder="Retrouvez l’émission chaque semaine sur Radio Arts Mada" autocomplete="off"></label>
 <p class="show-error" id="showError" role="alert"></p>
@@ -73,7 +80,7 @@ function alpha(ctx,percent,draw){ctx.save();ctx.globalAlpha*=Math.max(0,Math.min
 // Les décors utilisent des coordonnées normalisées et une animation temporelle déterministe.
 const MOTION_STYLES=[['aurora','Dégradé premium'],['waves','Ondes radio'],['ribbons','Rubans TV'],['studio','Lumières studio'],['particles','Poussière cinéma'],['grid','Grille newsroom']];
 const MOTION_PALETTES=[['Arts Mada','#10090f','#c20b1d','#ed8b72'],['Nuit bleue','#080e22','#1b5794','#68c7ea'],['Bordeaux or','#180b16','#7e203d','#d6ae6e'],['Graphite','#101218','#414d64','#c6d4e4']];
-function motionActive(l){return !l.hidden&&(l.type==='ticker'||(l.motionStyle&&l.motionStyle!=='none'&&l.motionSpeed!==0))}
+function motionActive(l){return !l.hidden&&(l.type==='ticker'||(l.type==='title'&&l.style==='phone')||(l.motionStyle&&l.motionStyle!=='none'&&l.motionSpeed!==0))}
 function paintMotion(ctx,l,time,w,h){
   const base=l.motionBase||'#10090f',a=l.motionAccent||'#c20b1d',b=l.motionAccent2||'#ed8b72';
   const power=Math.max(0,Math.min(1,(l.motionIntensity??65)/100));
@@ -123,11 +130,89 @@ function paintBackgroundMotion(ctx,l,time,w,h){
   const b=buffer.getContext('2d');b.clearRect(0,0,bw,bh);paintMotion(b,l,time,bw,bh);
   ctx.drawImage(buffer,0,0,w,h);
 }
+/* Habillage « Magazine », dans l’esprit d’« Ici on en parle » : carton, bandeau permanent, synthé en deux cartouches, badge téléphone. */
+function isMagazine(l){return (l.type==='title'&&['magazine','bar','phone'].includes(l.style))||(l.type==='band'&&l.style==='magazine')}
+function paintMagazine(ctx,l,time,images,w,h){
+  const CRIMSON='#b5143b',LIGHT='#d3d3da',moving=l.motionStyle&&l.motionStyle!=='none',accent=l.color;
+  const poly=pts=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()};
+  const round=(x,y,rw,rh,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+rw,y,x+rw,y+rh,r);ctx.arcTo(x+rw,y+rh,x,y+rh,r);ctx.arcTo(x,y+rh,x,y,r);ctx.arcTo(x,y,x+rw,y,r);ctx.closePath()};
+  const lines=v=>String(v||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  const face=l.font.includes(' ')?'"'+l.font+'"':l.font;
+  if(l.type==='title'&&l.style==='magazine'){
+    ctx.scale(w/1920,h/1080);
+    alpha(ctx,l.backgroundOpacity,()=>{
+      if(moving)paintBackgroundMotion(ctx,l,time,1920,1080);else{ctx.fillStyle=l.bg;ctx.fillRect(0,0,1920,1080)}
+      const g=ctx.createLinearGradient(1340,0,1866,0);g.addColorStop(0,'#24101a');g.addColorStop(1,'#3d1125');
+      ctx.fillStyle=g;poly([[1340,0],[1800,0],[1866,1080],[1520,1080]]);
+      ctx.fillStyle=CRIMSON;poly([[1800,0],[1920,0],[1920,1080],[1866,1080]]);ctx.fillRect(0,0,1340,6);
+    });
+    alpha(ctx,l.textOpacity,()=>{
+      const subColor=/^#(b5143b|c20b1d|f42930)$/i.test(accent)?LIGHT:accent;
+      ctx.fillStyle=accent;ctx.fillRect(48,40,5,38);
+      paintText(ctx,'ARTS MADA',66,54,420,26,'bold','#fff','left',l.font);
+      paintText(ctx,'RADIO / WEB TV',66,82,420,14,'normal',LIGHT,'left',l.font);
+      const title=lines(l.text).slice(0,3),sub=lines(l.sub).slice(0,4);
+      const size=Math.min(l.fontSize,150),lh=size*1.08,sh=Math.max(24,size*.34),slh=sh*1.5;
+      let y=Math.max(150,520-(title.length*lh+(sub.length?26+sub.length*slh:0))/2);const top=y;
+      title.forEach(t=>{paintText(ctx,t,110,y+lh/2,1180,size,'bold',l.textColor,'left',l.font);y+=lh});
+      if(sub.length){y+=26;sub.forEach(t=>{paintText(ctx,t,112,y+slh/2,1180,sh,'normal',subColor,'left',l.font);y+=slh})}
+      ctx.fillStyle=accent;ctx.fillRect(72,top-4,7,y-top+8);ctx.fillRect(112,y+34,150,5);
+      if(l.show)paintText(ctx,l.show.toUpperCase(),48,1030,900,15,'bold',LIGHT,'left',l.font);
+    });
+  } else if(l.type==='title'&&l.style==='bar'){
+    // Bandeau permanent 1920 × 140, le logo rond déborde de 20 px au-dessus.
+    ctx.scale(w/1920,h/160);
+    alpha(ctx,l.backgroundOpacity,()=>{
+      ctx.save();ctx.translate(0,20);if(moving)paintBackgroundMotion(ctx,l,time,1920,140);else{ctx.fillStyle=l.bg;ctx.fillRect(0,0,1920,140)}ctx.restore();
+      ctx.fillStyle=accent;ctx.fillRect(0,20,1920,4);ctx.fillRect(1480,24,440,136);ctx.fillRect(222,54,4,80);
+    });
+    alpha(ctx,l.textOpacity,()=>{
+      paintText(ctx,l.text,248,80,1200,50,'bold',l.textColor,'left',l.font);
+      if(l.sub)paintText(ctx,l.sub,250,126,1200,27,'normal',LIGHT,'left',l.font);
+      const tags=String(l.show||'').split(/[\/\n•·]+/).map(s=>s.trim()).filter(Boolean).slice(0,3);
+      tags.forEach((t,i)=>paintText(ctx,t.toUpperCase(),1530,92+(i-(tags.length-1)/2)*34,360,23,'bold','#fff','left',l.font));
+    });
+    if(l.logo){
+      ctx.save();ctx.beginPath();ctx.arc(117,80,76,0,Math.PI*2);ctx.clip();fitImage(ctx,images.get(l.logo),41,4,152,152,'contain');
+      // Reflet sur le logo toutes les 45 s quand le bandeau est animé ; jamais à l’instant 0 (PNG fixe).
+      const p=((time-2)%45+45)%45;
+      if(moving&&time>=2&&p<1.4){const x=20+p/1.4*200,g=ctx.createLinearGradient(x-55,4,x+55,156);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(41,4,152,152)}
+      ctx.restore();
+    }
+  } else if(l.type==='title'&&l.style==='phone'){
+    ctx.scale(w/460,h/110);
+    alpha(ctx,l.backgroundOpacity,()=>{ctx.save();ctx.globalAlpha*=.9;ctx.fillStyle='#121216';round(0,0,460,110,55);ctx.fill();ctx.restore();ctx.fillStyle=accent;ctx.beginPath();ctx.arc(55,55,41,0,Math.PI*2);ctx.fill()});
+    alpha(ctx,l.textOpacity,()=>{
+      ctx.save();ctx.translate(53,57);ctx.strokeStyle='#fff';ctx.fillStyle='#fff';ctx.lineCap='round';
+      ctx.lineWidth=8;ctx.beginPath();ctx.arc(0,0,15,Math.PI/4,Math.PI*5/4);ctx.stroke();
+      for(const a of [Math.PI/4,Math.PI*5/4]){ctx.beginPath();ctx.arc(Math.cos(a)*15,Math.sin(a)*15,7.5,0,Math.PI*2);ctx.fill()}
+      // Ondes : elles pulsent dans les HTML animés et restent pleines à l’instant 0.
+      [19,27].forEach((r,i)=>{ctx.save();ctx.globalAlpha*=.35+.65*(.5+.5*Math.cos(time*3.2-i*1.1));ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(3,-3,r,-Math.PI*.44,-Math.PI*.06);ctx.stroke();ctx.restore()});
+      ctx.restore();
+      round(112,17,106,32,8);ctx.fillStyle=accent;ctx.fill();
+      paintText(ctx,(l.show||'EN LIGNE').toUpperCase(),165,34,94,20,'bold','#fff','center',l.font);
+      paintText(ctx,l.sub,230,34,215,24,'normal','#e6e6ea','left',l.font);
+      paintText(ctx,l.text,112,79,330,33,'bold','#fff','left',l.font);
+    });
+  } else {
+    // Synthé : le nom dans un cartouche sombre liseré, la fonction dans un cartouche couleur, largeurs ajustées au texte.
+    ctx.scale(w/1150,h/174);
+    ctx.font='bold 48px '+face;const nw=Math.min(1150,Math.max(420,ctx.measureText(l.text).width+90));
+    ctx.font='normal 28px '+face;const rw=Math.min(1140,Math.max(300,ctx.measureText(l.sub).width+72));
+    alpha(ctx,l.backgroundOpacity,()=>{
+      if(moving){ctx.save();ctx.beginPath();ctx.rect(10,30,nw-10,88);ctx.clip();ctx.translate(10,30);paintBackgroundMotion(ctx,l,time,nw-10,88);ctx.restore()}else{ctx.fillStyle='#1b1a1f';ctx.fillRect(10,30,nw-10,88)}
+      ctx.fillStyle=accent;if(l.sub)ctx.fillRect(10,118,rw,52);ctx.fillRect(0,30,10,l.sub?140:88);
+    });
+    alpha(ctx,l.textOpacity,()=>{paintText(ctx,l.text,34,75,nw-60,48,'bold',l.textColor,'left',l.font);if(l.sub)paintText(ctx,l.sub,34,145,rw-50,28,'normal','#fff','left',l.font)});
+  }
+}
 function paintLayer(ctx,l,time,images){
   if(l.hidden)return;ctx.save();ctx.globalAlpha=(l.opacity??100)/100;ctx.translate(l.x,l.y);
   const w=l.w,h=l.h;
   ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();
-  if(l.type==='motion'){
+  if(isMagazine(l)){
+    paintMagazine(ctx,l,time,images,w,h);
+  } else if(l.type==='motion'){
     paintBackgroundMotion(ctx,l,time,w,h);
   } else if(l.type==='shape'){
     ctx.fillStyle=l.color;ctx.fillRect(0,0,w,h);
@@ -220,6 +305,11 @@ function officialLogo(more={}){return layer('image',{label:'Logo officiel Arts M
 function card(text,sub='',show='ARTS MADA · RADIO'){return [layer('shape',{label:'Fond plein écran',x:0,y:0,w:1920,h:1080,color:'#111115'}),layer('shape',{label:'Accent rouge',x:0,y:0,w:1920,h:14,color:VIVID}),officialLogo(),titleLayer({text,sub,show,x:96,y:100,w:1728,h:880,style:'plain'})]}
 function motionLayer(more={}){return layer('motion',{label:'Fond animé',x:0,y:0,w:1920,h:1080,...more})}
 function animatedCard(text,sub='',motionStyle='ribbons'){const layers=card(text,sub);layers[0]=motionLayer({motionStyle});return layers}
+/* Gabarits « Magazine » : carton plein écran, bandeau permanent avec logo, synthé deux cartouches, badge téléphone. */
+function magCard(text,sub='',show='',more={}){return layer('title',{label:'Carton magazine',x:0,y:0,w:1920,h:1080,style:'magazine',text,sub,show,color:'#b5143b',bg:'#1b1a1f',fontSize:104,align:'left',...more})}
+function magBar(text,sub='',tags='Culture / Société / Actualité',more={}){return layer('title',{label:'Bandeau permanent',x:0,y:920,w:1920,h:160,style:'bar',text,sub,show:tags,color:'#b5143b',bg:'#1b1a1f',logo:ARTS_MADA_LOGO,...more})}
+function magBand(name,role='',more={}){return layer('band',{label:'Synthé — '+name,x:72,y:720,w:1150,h:174,style:'magazine',text:name,sub:role,show:'',color:'#b5143b',logo:'',...more})}
+function magPhone(name,more={}){return layer('title',{label:'Badge téléphone',x:56,y:46,w:460,h:110,style:'phone',text:name,sub:'au téléphone',show:'EN LIGNE',color:'#b5143b',...more})}
 const templates=[
  {id:'band',name:'Bandeau',make:()=>[lower()]},
  {id:'opening',name:'Titre / générique',make:()=>card('LES RENDEZ-VOUS\nDU MYSTÈRE','Avec Patricia Doré')},
@@ -232,11 +322,15 @@ const templates=[
  {id:'pause',name:'Interruption',make:()=>card('NOUS REVENONS','Dans quelques instants')},
  {id:'end',name:'Fin / crédits',make:()=>card('MERCI DE NOUS\nAVOIR SUIVIS','À très bientôt sur Radio Arts Mada')},
  {id:'ticker',name:'Défilant',make:()=>[ticker()]},
+ {id:'mag-card',name:'Carton magazine',make:()=>[magCard('ICI ON EN PARLE','Avec votre animatrice','Ici on en parle')]},
+ {id:'mag-plateau',name:'Plateau magazine',make:()=>[magBar('ICI ON EN PARLE','Avec votre animatrice'),magBand('NOM DE L’INVITÉ','Fonction / actualité')]},
+ {id:'mag-phone',name:'Au téléphone',make:()=>[magBar('ICI ON EN PARLE','Avec votre animatrice'),magPhone('Nom de l’intervenant'),magBand('NOM DE L’INTERVENANT','Intervention téléphonique')]},
  {id:'composition',name:'Composition libre',make:()=>[titleLayer({x:96,y:90,w:1728,h:210,text:'SUJET DU JOUR',sub:'',style:'strip',fontSize:83}),layer('text',{x:1060,y:350,w:760,h:480,text:'Ajoute une illustration\net un texte explicatif',fontSize:65}),lower({x:96,y:902,w:1150,h:150,show:'Arts Mada',text:'INVITÉ DU JOUR',sub:'Nom et fonction'})]},
  {id:'blank',name:'Vierge',make:()=>[]}
 ];
-/* Assistant d’émission : une ligne « Nom ; fonction » par personne, puis toutes les scènes dans l’ordre de diffusion. */
-const SHOW_SCENES=['opening','waiting','direct','bands','pause','end'];
+/* Assistant d’émission : le principe du conducteur d’« Ici on en parle ». Une ligne « Nom ; fonction » par personne ou « Sujet ; précision » par sujet. */
+const SHOW_SCENES=['opening','waiting','direct','plateau','bands','phone','topics','recap','pause','end'];
+const SHOW_LOOKS=['magazine','magazine-motion','static','motion'];
 function parsePeople(text){
  return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).slice(0,40).map(l=>{
   const m=l.match(/^(.*?)\s*(?:[;|\t]|\s[–—-]\s|,)\s*(.*)$/);
@@ -245,25 +339,39 @@ function parsePeople(text){
 }
 function showKey(name){return String(name).normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('fr-FR')}
 function buildShow(o){
- const show=String(o.name||'').trim().replace(/\s+/g,' ').slice(0,60);
+ const clean=(v,n)=>String(v||'').trim().replace(/[ \t]+/g,' ').slice(0,n),up=s=>s.toLocaleUpperCase('fr-FR');
+ const show=clean(o.name,60);
  if(!show)throw Error('Indique le nom de l’émission.');
  const want=new Set((o.scenes||[]).filter(s=>SHOW_SCENES.includes(s)));
- const motion=o.look==='motion',up=s=>s.toLocaleUpperCase('fr-FR');
- const host=String(o.host||'').trim().slice(0,60),hostRole=String(o.hostRole||'').trim().slice(0,80)||'Présentation';
+ const look=SHOW_LOOKS.includes(o.look)?o.look:'magazine',mag=look.startsWith('magazine'),motion=look.endsWith('motion');
+ const host=clean(o.host,60),hostRole=clean(o.hostRole,80)||'Présentation',special=clean(o.special,60),credit=clean(o.credit,80);
+ const tags=clean(o.tags,80)||'Culture / Société / Actualité',withHost=host?'Avec '+host:'Radio Arts Mada';
  const people=[...(host?[{name:host,role:hostRole}]:[]),...parsePeople(o.guests)];
+ const callers=parsePeople(o.phone),topics=parsePeople(o.topics);
  const style=['classic','minimal','diagonal'].includes(o.bandStyle)?o.bandStyle:'classic';
- const scenes=[];
- const add=(label,layers)=>scenes.push({label,layers});
- const screen=(text,sub,look,tag)=>{const layers=motion?animatedCard(text,sub,look):card(text,sub);layers.at(-1).show=tag||show;return layers};
- if(want.has('opening'))add('Générique',screen(up(show),host?'Avec '+host:'Radio Arts Mada','ribbons','RADIO ARTS MADA'));
+ const scenes=[],add=(label,layers)=>scenes.push({label,layers});
+ // Un carton : magazine (fond anthracite, pans diagonaux) ou classique ; fond animé si l’habillage est animé.
+ const screen=(text,sub,motionStyle,tag,more={})=>{
+  if(mag)return [magCard(text,sub,show,{...(motion?{motionStyle,motionIntensity:38}:{}),...more})];
+  const layers=motion?animatedCard(text,sub.replace(/\n/g,'  ·  '),motionStyle):card(text,sub.replace(/\n/g,'  ·  '));layers.at(-1).show=tag||show;return layers
+ };
+ const bar=()=>magBar(up(show),withHost,tags,motion?{motionStyle:'aurora',motionIntensity:35,motionSpeed:30}:{});
+ const band=(n,r)=>mag?magBand(up(n),r):lower({label:'Synthé — '+n,show,text:up(n),sub:r,style,...(motion?{motionStyle:'waves',motionIntensity:72}:{})});
+ const onSet=layers=>mag?[bar(),...layers]:layers;
+ if(want.has('opening'))add('Ouverture',screen(up(show),(special?special+'  •  ':'')+withHost,'ribbons','RADIO ARTS MADA',special?{color:'#d8b46a'}:{}));
  if(want.has('waiting'))add('Attente',screen('LE DIRECT\nCOMMENCE BIENTÔT',show,'studio'));
- if(want.has('direct'))add('Direct',screen('DIRECT',show,'waves','DIFFUSION'));
- if(want.has('bands'))for(const p of people)add('Synthé '+p.name,[lower({label:'Synthé — '+p.name,show,text:up(p.name),sub:p.role,style,...(motion?{motionStyle:'waves',motionIntensity:72}:{})})]);
- const tick=String(o.ticker||'').trim().replace(/\s+/g,' ').slice(0,300);
- if(tick)add('Défilant',[ticker({label:show,text:tick+'  •  '})]);
- if(want.has('pause'))add('Interruption',screen('NOUS REVENONS','Dans quelques instants','studio'));
- if(want.has('end'))add('Fin',screen('MERCI DE NOUS\nAVOIR SUIVIS',show+' · à très bientôt sur Radio Arts Mada','aurora'));
- if(!scenes.length)throw Error(want.has('bands')?'Ajoute au moins une personne pour les synthés, ou choisis d’autres scènes.':'Choisis au moins une scène à créer.');
+ if(want.has('direct'))add('Direct',screen('EN DIRECT',show,'waves','DIFFUSION'));
+ if(want.has('plateau'))add('Plateau',[bar()]);
+ if(want.has('bands'))for(const p of people)add('Synthé '+p.name,onSet([band(p.name,p.role)]));
+ if(want.has('phone'))for(const p of callers)add('Téléphone '+p.name,onSet([magPhone(p.name),band(p.name,p.role||'Intervention téléphonique')]));
+ if(want.has('topics'))topics.forEach((t,i)=>add('Sujet '+(i+1)+' · '+t.name,screen(up(t.name),t.role||tags,'grid','SUJET '+(i+1))));
+ const tick=clean(o.ticker,300);
+ if(tick)add('Défilant',onSet([ticker({label:'À SUIVRE',text:tick+'  •  ',...(mag?{y:878,h:62,color:'#b5143b'}:{})})]));
+ if(want.has('recap'))add('À retenir',screen('À RETENIR','Dates  /  Lieu  /  Informations pratiques','aurora'));
+ if(want.has('pause'))add('Pause',screen('À TOUT DE SUITE','On se retrouve dans quelques instants','studio'));
+ const credits=[host&&'Présentation : '+host,credit&&'Réalisation technique : '+credit].filter(Boolean).join('\n');
+ if(want.has('end'))add('Fin',screen('MERCI DE NOUS\nAVOIR SUIVIS',credits||'À très bientôt sur Radio Arts Mada','aurora'));
+ if(!scenes.length)throw Error('Rien à créer : coche des scènes, ou ajoute des personnes ou des sujets.');
  return {show,key:showKey(show),scenes:scenes.map((s,i)=>({name:(show+' · '+String(i+1).padStart(2,'0')+' '+s.label).slice(0,100),layers:s.layers}))}
 }
 const imageCache=new Map();let project={name:'NOM DE L’INVITÉ',layers:templates[0].make()},selected=project.layers[0].id,currentTemplate='band',playing=true,dirty=false,drag=null,mode='project',baseTime=performance.now(),pausedTime=0;
@@ -302,14 +410,14 @@ function motionControls(p,l){
 function inspect(){const p=$('inspector');p.replaceChildren();const l=active();$('selectedType').textContent=l?TYPES[l.type]:'—';if(!l){p.textContent='Sélectionne un calque ou ajoute un élément.';return}const f=(...a)=>field(...a);
  p.append(f(l.type==='ticker'?'Étiquette à gauche':'Nom du calque','label'),rule());
  if(l.type==='band'){
- const select=document.createElement('select');select.setAttribute('aria-label','Préréglage synthé');const presets=[['','Personnalisé'],['NOM DE L’INVITÉ','Invité','Profession / spécialité'],['PATRICIA DORÉ','Animatrice','Animatrice'],['SUJET DU JOUR','Sujet du jour','Thématique de l’émission'],['QUESTION DU PUBLIC','Question du public','Vos questions en direct'],['CÉDRIC OLOA','Réalisation','Réalisation technique'],['EN DIRECT','Direct','Radio Arts Mada']];presets.forEach((o,i)=>{const el=document.createElement('option');el.value=i;el.textContent=o[1];select.append(el)});select.onchange=()=>{const v=presets[+select.value];if(+select.value){l.text=v[0];l.sub=v[2];mark();inspect();redraw()}};const lab=document.createElement('label');lab.className='field';lab.textContent='Modèle de synthé';lab.append(select);p.append(lab,f('Émission','show'),f('Texte principal','text'),f('Sous-titre','sub'),f('Style','style','select',{values:[['classic','Signature'],['minimal','Minimal'],['diagonal','Dynamique']]}),f('Couleur','color','color'));
+ const select=document.createElement('select');select.setAttribute('aria-label','Préréglage synthé');const presets=[['','Personnalisé'],['NOM DE L’INVITÉ','Invité','Profession / spécialité'],['PATRICIA DORÉ','Animatrice','Animatrice'],['SUJET DU JOUR','Sujet du jour','Thématique de l’émission'],['QUESTION DU PUBLIC','Question du public','Vos questions en direct'],['CÉDRIC OLOA','Réalisation','Réalisation technique'],['EN DIRECT','Direct','Radio Arts Mada']];presets.forEach((o,i)=>{const el=document.createElement('option');el.value=i;el.textContent=o[1];select.append(el)});select.onchange=()=>{const v=presets[+select.value];if(+select.value){l.text=v[0];l.sub=v[2];mark();inspect();redraw()}};const lab=document.createElement('label');lab.className='field';lab.textContent='Modèle de synthé';lab.append(select);p.append(lab,f('Émission','show'),f('Texte principal','text'),f('Sous-titre','sub'),f('Style','style','select',{values:[['classic','Signature'],['minimal','Minimal'],['diagonal','Dynamique'],['magazine','Magazine']]}),f('Couleur','color','color'));
  const pos=document.createElement('div');pos.className='grid2';for(const [label,x] of [['Bas gauche',96],['Bas centre',Math.round((W-l.w)/2)],['Bas droite',W-96-l.w]]){pos.append(action(label,()=>{l.x=x;l.y=984-l.h;mark();inspect();redraw()}))}p.append(pos);
  const scale=document.createElement('label');scale.className='field';scale.textContent='Taille proportionnelle';const slider=document.createElement('input');slider.type='range';slider.min=65;slider.max=120;slider.value=Math.round(l.w/1150*100);slider.oninput=()=>{l.w=Math.round(1150*slider.value/100);l.h=Math.round(174*slider.value/100);l.x=clamp(l.x,0,W-l.w);l.y=984-l.h;mark();redraw();updateGeometryFields()};scale.append(slider);p.append(scale);
  p.append(action('Logo officiel Arts Mada',()=>{l.logo=ARTS_MADA_LOGO;mark();loadImage(l.logo).then(()=>{inspect();redraw()})}),action(l.logo?'Remplacer le logo':'Importer un logo',()=>pickImage('logo')),action('Retirer le logo',()=>{l.logo='';mark();inspect();redraw()}));
  }else if(l.type==='title'||l.type==='text'){
  if(l.type==='title')p.append(f('Émission / rubrique','show'));
  p.append(f(l.type==='title'?'Titre principal':'Texte','text','textarea'));
- if(l.type==='title')p.append(f('Sous-titre','sub'),f('Style','style','select',{values:[['solid','Carton'],['strip','Bandeau titre'],['plain','Texte seul']]}),group(f('Accent','color','color'),f('Fond','bg','color')));
+ if(l.type==='title')p.append(f('Sous-titre','sub'),f('Style','style','select',{values:[['solid','Carton'],['strip','Bandeau titre'],['plain','Texte seul'],['magazine','Carton magazine'],['bar','Bandeau permanent'],['phone','Badge téléphone']]}),group(f('Accent','color','color'),f('Fond','bg','color')));
  else p.append(group(f('Fond actif','bgEnabled','checkbox'),f('Couleur du fond','bg','color')),f('Gras','bold','checkbox'));
  p.append(group(f('Couleur du texte','textColor','color'),f('Taille du texte','fontSize','number',{min:12,max:300})),f('Police','font','select',{values:[['Arial','Arial'],['Georgia','Georgia'],['Trebuchet MS','Trebuchet'],['Verdana','Verdana'],['Impact','Impact']]}),f('Alignement','align','select',{values:(l.type==='title'?[['left','Gauche'],['center','Centre']]:[['left','Gauche'],['center','Centre'],['right','Droite']])}));
  }else if(l.type==='ticker'){
@@ -351,9 +459,9 @@ function download(blob,name){const u=URL.createObjectURL(blob),a=document.create
 async function valid(){if(!project.layers.some(l=>!l.hidden)){msg('Ajoute au moins un calque visible.');return false}if(project.layers.some(l=>!l.hidden&&['band','title','text','ticker'].includes(l.type)&&!l.text.trim())){msg('Un calque de texte visible est vide. Complète-le ou masque-le.');return false}try{await preload();return true}catch{msg('Une image ne peut pas être chargée.');return false}}
 $('png').onclick=async()=>{if(!await valid())return;const out=document.createElement('canvas');out.width=W;out.height=H;renderScene(out,project,0,imageCache);out.toBlob(b=>{if(!b)return msg('Échec de l’export PNG.');download(b,'arts-mada-'+slug()+'.png');msg('PNG 1920 × 1080 exporté.')},'image/png')};
 function safeJSON(data){return JSON.stringify(data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')}
-function animatedHTML(p){const parts=[paintText,fitImage,alpha,motionActive,paintMotion,paintBackgroundMotion,paintLayer,renderLayer,renderScene].map(f=>f.toString()).join('\n');const script=parts+'\nconst project='+safeJSON(p)+'; const images=new Map(); const canvas=document.getElementById("output"); const jobs=[]; for(const l of project.layers)for(const src of [l.src,l.logo])if(src&&!images.has(src)){const i=new Image();images.set(src,i);jobs.push(new Promise((ok,no)=>{i.onload=ok;i.onerror=ok;i.src=src}))} Promise.all(jobs).then(()=>{const start=performance.now(); const animated=project.layers.some(motionActive);let last=-Infinity;const frame=(now=performance.now())=>{if(now-last>=31){renderScene(canvas,project,(now-start)/1000,images);last=now}if(animated)requestAnimationFrame(frame)};frame()});';return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Arts Mada — OBS</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}canvas{display:block;width:100%;height:100%;object-fit:contain;animation:enter .55s cubic-bezier(.2,.8,.2,1) both}@keyframes enter{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}</style></head><body><canvas id="output" width="1920" height="1080"></canvas><script>'+script+'<'+ '/script></body></html>';};
+function animatedHTML(p){const parts=[paintText,fitImage,alpha,motionActive,paintMotion,paintBackgroundMotion,isMagazine,paintMagazine,paintLayer,renderLayer,renderScene].map(f=>f.toString()).join('\n');const script=parts+'\nconst project='+safeJSON(p)+'; const images=new Map(); const canvas=document.getElementById("output"); const jobs=[]; for(const l of project.layers)for(const src of [l.src,l.logo])if(src&&!images.has(src)){const i=new Image();images.set(src,i);jobs.push(new Promise((ok,no)=>{i.onload=ok;i.onerror=ok;i.src=src}))} Promise.all(jobs).then(()=>{const start=performance.now(); const animated=project.layers.some(motionActive);let last=-Infinity;const frame=(now=performance.now())=>{if(now-last>=31){renderScene(canvas,project,(now-start)/1000,images);last=now}if(animated)requestAnimationFrame(frame)};frame()});';return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Arts Mada — OBS</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}canvas{display:block;width:100%;height:100%;object-fit:contain;animation:enter .55s cubic-bezier(.2,.8,.2,1) both}@keyframes enter{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}</style></head><body><canvas id="output" width="1920" height="1080"></canvas><script>'+script+'<'+ '/script></body></html>';};
 $('html').onclick=async()=>{if(!await valid())return;download(new Blob([animatedHTML(project)],{type:'text/html'}),'arts-mada-'+slug()+'-obs.html');msg('HTML animé exporté : autonome, images intégrées.')};
-function cleanProject(raw){if(!raw||typeof raw!=='object'||!Array.isArray(raw.layers)||raw.layers.length>100)throw Error('Projet JSON invalide.');const p={name:String(raw.name||'Composition').slice(0,100),layers:[]};for(const item of raw.layers){if(!item||!Object.prototype.hasOwnProperty.call(TYPES,item.type))throw Error('Type de calque inconnu.');const l=layer(item.type);for(const key of ['label','text','sub','show'])if(typeof item[key]==='string')l[key]=item[key].slice(0,key==='text'?1000:180);for(const key of ['color','bg','textColor','motionBase','motionAccent','motionAccent2'])if(/^#[0-9a-f]{6}$/i.test(item[key]))l[key]=item[key];for(const k of ['src','logo'])if(typeof item[k]==='string'&&item[k].length<40e6&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(item[k]))l[k]=item[k];for(const [k,lo,hi] of [['x',-3840,3840],['y',-2160,2160],['w',10,3840],['h',10,2160],['opacity',0,100],['backgroundOpacity',0,100],['textOpacity',0,100],['feather',1,50],['fontSize',12,300],['speed',20,400],['motionSpeed',0,180],['motionIntensity',0,100]])if(item[k]!==undefined)l[k]=clamp(item[k],lo,hi);for(const [k,values] of Object.entries({font:['Arial','Georgia','Trebuchet MS','Verdana','Impact'],style:['classic','minimal','diagonal','solid','strip','plain'],fit:['contain','cover'],motionStyle:['none',...MOTION_STYLES.map(v=>v[0])],fade:['none','left','right','top','bottom','edges'],align:['left','center','right']}))if(values.includes(item[k]))l[k]=item[k];for(const k of ['hidden','bgEnabled','bold'])if(typeof item[k]==='boolean')l[k]=item[k];if(l.type==='motion'&&l.motionStyle==='none')l.motionStyle='aurora';p.layers.push(l)}return p}
+function cleanProject(raw){if(!raw||typeof raw!=='object'||!Array.isArray(raw.layers)||raw.layers.length>100)throw Error('Projet JSON invalide.');const p={name:String(raw.name||'Composition').slice(0,100),layers:[]};for(const item of raw.layers){if(!item||!Object.prototype.hasOwnProperty.call(TYPES,item.type))throw Error('Type de calque inconnu.');const l=layer(item.type);for(const key of ['label','text','sub','show'])if(typeof item[key]==='string')l[key]=item[key].slice(0,key==='text'?1000:180);for(const key of ['color','bg','textColor','motionBase','motionAccent','motionAccent2'])if(/^#[0-9a-f]{6}$/i.test(item[key]))l[key]=item[key];for(const k of ['src','logo'])if(typeof item[k]==='string'&&item[k].length<40e6&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(item[k]))l[k]=item[k];for(const [k,lo,hi] of [['x',-3840,3840],['y',-2160,2160],['w',10,3840],['h',10,2160],['opacity',0,100],['backgroundOpacity',0,100],['textOpacity',0,100],['feather',1,50],['fontSize',12,300],['speed',20,400],['motionSpeed',0,180],['motionIntensity',0,100]])if(item[k]!==undefined)l[k]=clamp(item[k],lo,hi);for(const [k,values] of Object.entries({font:['Arial','Georgia','Trebuchet MS','Verdana','Impact'],style:['classic','minimal','diagonal','magazine','solid','strip','plain','bar','phone'],fit:['contain','cover'],motionStyle:['none',...MOTION_STYLES.map(v=>v[0])],fade:['none','left','right','top','bottom','edges'],align:['left','center','right']}))if(values.includes(item[k]))l[k]=item[k];for(const k of ['hidden','bgEnabled','bold'])if(typeof item[k]==='boolean')l[k]=item[k];if(l.type==='motion'&&l.motionStyle==='none')l.motionStyle='aurora';p.layers.push(l)}return p}
 let db,library=[];
 async function openDB(){return new Promise((resolve,reject)=>{const request=indexedDB.open('arts-mada-studio-tv',1);request.onupgradeneeded=()=>request.result.createObjectStore('projects',{keyPath:'id'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
 function tx(mode,fn){return new Promise((ok,no)=>{const t=db.transaction('projects',mode),store=t.objectStore('projects'),req=fn(store);t.oncomplete=()=>ok(req?.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})}
@@ -518,9 +626,12 @@ async function runOBSExport(){
 $('obsExport').onclick=runOBSExport;
 /* Assistant d’émission : formulaire mémorisé, création des scènes dans la bibliothèque, pack OBS présélectionné. */
 const SHOW_MEMORY='arts-mada-show-last';
-function readShowForm(){return {name:$('showName').value,host:$('showHost').value,hostRole:$('showHostRole').value,guests:$('showGuests').value,look:$('showLook').value,bandStyle:$('showBandStyle').value,ticker:$('showTicker').value,scenes:[...document.querySelectorAll('input[name=showScene]:checked')].map(i=>i.value)}}
-function fillShowForm(o){for(const [id,k] of [['showName','name'],['showHost','host'],['showHostRole','hostRole'],['showGuests','guests'],['showTicker','ticker']])if(typeof o[k]==='string')$(id).value=o[k];if(['static','motion'].includes(o.look))$('showLook').value=o.look;if(['classic','minimal','diagonal'].includes(o.bandStyle))$('showBandStyle').value=o.bandStyle;if(Array.isArray(o.scenes))document.querySelectorAll('input[name=showScene]').forEach(i=>i.checked=o.scenes.includes(i.value))}
-$('showOpen').onclick=()=>{try{fillShowForm(JSON.parse(localStorage.getItem(SHOW_MEMORY)||'{}'))}catch{}$('showError').textContent='';$('showDialog').showModal();$('showName').focus()};
+const SHOW_FIELDS=[['showName','name'],['showSpecial','special'],['showHost','host'],['showHostRole','hostRole'],['showGuests','guests'],['showPhone','phone'],['showTopics','topics'],['showTags','tags'],['showCredit','credit'],['showTicker','ticker']];
+function readShowForm(){return {...Object.fromEntries(SHOW_FIELDS.map(([id,k])=>[k,$(id).value])),look:$('showLook').value,bandStyle:$('showBandStyle').value,scenes:[...document.querySelectorAll('input[name=showScene]:checked')].map(i=>i.value)}}
+function fillShowForm(o){for(const [id,k] of SHOW_FIELDS)if(typeof o[k]==='string')$(id).value=o[k];if(SHOW_LOOKS.includes(o.look))$('showLook').value=o.look;if(['classic','minimal','diagonal'].includes(o.bandStyle))$('showBandStyle').value=o.bandStyle;if(Array.isArray(o.scenes))document.querySelectorAll('input[name=showScene]').forEach(i=>i.checked=o.scenes.includes(i.value))}
+function syncShowLook(){$('showBandStyleWrap').style.display=$('showLook').value.startsWith('magazine')?'none':''}
+$('showLook').addEventListener('change',syncShowLook);
+$('showOpen').onclick=()=>{try{fillShowForm(JSON.parse(localStorage.getItem(SHOW_MEMORY)||'{}'))}catch{}syncShowLook();$('showError').textContent='';$('showDialog').showModal();$('showName').focus()};
 $('showCancel').onclick=()=>$('showDialog').close();$('showForm').addEventListener('input',()=>{$('showError').textContent=''});
 $('showForm').onsubmit=async e=>{
  e.preventDefault();const button=$('showCreate'),error=$('showError');error.textContent='';

@@ -12,7 +12,7 @@ const head=source.slice(0,source.indexOf('const imageCache='));
 const animated=source.slice(source.indexOf('function safeJSON('),source.indexOf("$('html').onclick="));
 const clean=source.slice(source.indexOf('function cleanProject('),source.indexOf('let db,library='));
 const obs=source.slice(source.indexOf('function obsUuid('),source.indexOf("$('obsExport').onclick="));
-vm.runInContext(head+'\n'+animated+'\n'+clean+'\n'+obs+'\nthis.api={renderScene,templates,lower,layer,ticker,motionLayer,MOTION_STYLES,motionActive,officialLogo,ARTS_MADA_LOGO,buildOBSCollection,normalizedFolder,makeArchive,animatedHTML,cleanProject,collectOBSProjects,windowsRelocator,runOBSExport,parsePeople,buildShow,showKey};',ctx);
+vm.runInContext(head+'\n'+animated+'\n'+clean+'\n'+obs+'\nthis.api={renderScene,templates,lower,layer,ticker,motionLayer,MOTION_STYLES,motionActive,officialLogo,ARTS_MADA_LOGO,buildOBSCollection,normalizedFolder,makeArchive,animatedHTML,cleanProject,collectOBSProjects,windowsRelocator,runOBSExport,parsePeople,buildShow,showKey,magCard,magBar,magBand,magPhone};',ctx);
 const api=ctx.api;
 (async()=>{
  assert.equal(api.normalizedFolder('C:\\ArtsMada\\Test'),'C:/ArtsMada/Test');assert.equal(api.normalizedFolder('/home/obs/test'),'/home/obs/test');assert.throws(()=>api.normalizedFolder('relative'));assert.throws(()=>api.normalizedFolder('C:\\ArtsMada\\..\\test'));
@@ -54,22 +54,32 @@ const api=ctx.api;
  ctx.project=project;ctx.savedId=null;ctx.checklistText=()=> '[ ] Test checklist';
  ctx.download=async (blob,name)=>{archive=blob;assert.ok(name.endsWith('.zip'))};
  await api.runOBSExport();assert.ok(archive,controls.obsStatus.textContent);fs.writeFileSync('/tmp/artsmada-obs-test.zip',Buffer.from(await archive.arrayBuffer()));
- // Assistant d’émission : lecture des invités, ordre et contenu des scènes, pack limité à l’émission.
+ // Assistant d’émission : lecture des lignes, conducteur magazine, variante classique, pack limité à l’émission.
  assert.deepEqual(JSON.parse(JSON.stringify(api.parsePeople('Rabah Bahloul ; Directeur\n\n  Jean-Louis Durand - Écrivain\nJudith Brunel, Chroniqueuse, juriste\nPatrick Moles'))),[{name:'Rabah Bahloul',role:'Directeur'},{name:'Jean-Louis Durand',role:'Écrivain'},{name:'Judith Brunel',role:'Chroniqueuse, juriste'},{name:'Patrick Moles',role:''}]);
  assert.throws(()=>api.buildShow({name:'  ',scenes:['opening']}),/nom de l’émission/);
- assert.throws(()=>api.buildShow({name:'Test',scenes:['bands']}),/au moins une personne/);
- const show=api.buildShow({name:'Les Rendez-vous  du mystère',host:'Emma Leroy',guests:'Rabah Bahloul ; Directeur\nJudith Brunel ; Chroniqueuse juridique',look:'static',bandStyle:'minimal',ticker:'Chaque samedi à 14 h',scenes:['opening','waiting','direct','bands','pause','end']});
- assert.equal(show.key,'les rendez-vous du mystère');
- assert.deepEqual(JSON.parse(JSON.stringify(show.scenes.map(s=>s.name.split(' · ')[1]))),['01 Générique','02 Attente','03 Direct','04 Synthé Emma Leroy','05 Synthé Rabah Bahloul','06 Synthé Judith Brunel','07 Défilant','08 Interruption','09 Fin']);
- const hostBand=show.scenes[3].layers[0];assert.equal(hostBand.type,'band');assert.equal(hostBand.text,'EMMA LEROY');assert.equal(hostBand.sub,'Présentation');assert.equal(hostBand.show,'Les Rendez-vous du mystère');assert.equal(hostBand.style,'minimal');
- assert.equal(show.scenes[0].layers.at(-1).text,'LES RENDEZ-VOUS DU MYSTÈRE');assert.equal(show.scenes[6].layers[0].type,'ticker');
- for(const s of show.scenes){const p=api.cleanProject(s);api.renderScene(c,p,0,images);assert.ok(p.layers.some(l=>!l.hidden),s.name)}
- const animatedShow=api.buildShow({name:'Ici on en parle',guests:'Anne Martin ; Autrice',look:'motion',scenes:['opening','bands']});
- assert.equal(animatedShow.scenes[0].layers[0].type,'motion');assert.equal(animatedShow.scenes[1].layers[0].motionStyle,'waves');assert.equal(animatedShow.scenes.length,2);
+ assert.throws(()=>api.buildShow({name:'Test',scenes:['bands','topics']}),/Rien à créer/);
+ const all=['opening','waiting','direct','plateau','bands','phone','topics','recap','pause','end'];
+ const show=api.buildShow({name:'Ici on  en parle',special:'Spéciale Noël',host:'Emma Courrège',guests:'Rabah Bahloul ; Président et fondateur d’Arts Mada\nJudith Brunel ; Chroniqueuse juridique',phone:'Jean-Louis Triebe',topics:'Bonnes résolutions\nVitraux de Notre-Dame ; Claire Tabouret',credit:'Cédric Oloa',ticker:'Chaque samedi à 15 h',scenes:all.filter(s=>!['waiting','direct'].includes(s))});
+ assert.equal(show.key,'ici on en parle');
+ assert.deepEqual(JSON.parse(JSON.stringify(show.scenes.map(s=>s.name.split(' · ').slice(1).join(' · ')))),['01 Ouverture','02 Plateau','03 Synthé Emma Courrège','04 Synthé Rabah Bahloul','05 Synthé Judith Brunel','06 Téléphone Jean-Louis Triebe','07 Sujet 1 · Bonnes résolutions','08 Sujet 2 · Vitraux de Notre-Dame','09 Défilant','10 À retenir','11 Pause','12 Fin']);
+ const [opening]=show.scenes[0].layers;assert.equal(opening.style,'magazine');assert.equal(opening.text,'ICI ON EN PARLE');assert.equal(opening.sub,'Spéciale Noël  •  Avec Emma Courrège');assert.equal(opening.color,'#d8b46a');
+ const [bar,synthe]=show.scenes[3].layers;assert.equal(bar.style,'bar');assert.equal(bar.text,'ICI ON EN PARLE');assert.equal(bar.sub,'Avec Emma Courrège');assert.equal(bar.show,'Culture / Société / Actualité');
+ assert.equal(synthe.style,'magazine');assert.equal(synthe.text,'RABAH BAHLOUL');assert.equal(synthe.sub,'Président et fondateur d’Arts Mada');
+ const phone=show.scenes[5].layers;assert.deepEqual(JSON.parse(JSON.stringify(phone.map(l=>l.style))),['bar','phone','magazine']);assert.equal(phone[2].sub,'Intervention téléphonique');
+ assert.equal(show.scenes[7].layers[0].sub,'Claire Tabouret');assert.equal(show.scenes[6].layers[0].sub,'Culture / Société / Actualité');
+ assert.equal(show.scenes[11].layers[0].sub,'Présentation : Emma Courrège\nRéalisation technique : Cédric Oloa');
+ // Chaque scène se rend, survit au nettoyage JSON et produit un HTML autonome valide.
+ for(const s of show.scenes){const p=api.cleanProject(s);assert.deepEqual(JSON.parse(JSON.stringify(p.layers.map(l=>l.style))),JSON.parse(JSON.stringify(s.layers.map(l=>l.style))),s.name);api.renderScene(c,p,0,images);new vm.Script(api.animatedHTML(p).match(/<script>([\s\S]*)<\/script>/)[1])}
+ // Rendu magazine : carton opaque, bandeau opaque sous y=940 et transparent au-dessus, badge téléphone animé.
+ api.renderScene(c,{layers:[api.magCard('TEST','Sous-titre','Émission')]},0,images);assert.equal(pixel(600,700)[3],255);assert.deepEqual(pixel(1900,500).slice(0,3),[0xb5,0x14,0x3b]);
+ api.renderScene(c,{layers:[api.magBar('Ici on en parle','Avec Emma')]},0,images);assert.equal(pixel(800,1000)[3],255);assert.equal(pixel(800,900)[3],0);assert.equal(pixel(1700,1000)[0],0xb5);assert.ok(pixel(117,1000)[3]>0,'logo');
+ assert.equal(api.motionActive(api.magPhone('Test')),true);assert.equal(api.motionActive(api.magBar('Test')),false);
+ const classic=api.buildShow({name:'Les Rendez-vous du mystère',host:'Emma Leroy',look:'motion',bandStyle:'minimal',scenes:['opening','bands','end']});
+ assert.equal(classic.scenes[0].layers[0].type,'motion');assert.equal(classic.scenes[1].layers.length,1);assert.equal(classic.scenes[1].layers[0].style,'minimal');assert.equal(classic.scenes[2].layers.at(-1).sub,'Présentation : Emma Leroy');
  const records=show.scenes.map((p,i)=>({id:'s'+i,show:{id:show.key,name:show.show,order:i},project:api.cleanProject(p)})).reverse();
- const edited={...records.at(-1).project,name:'Générique retouché'};
+ const edited={...records.at(-1).project,name:'Ouverture retouchée'};
  const picked=api.collectOBSProjects('show:'+show.key,[...records,{id:'other',project:{name:'Autre',layers:[api.lower()]}}],edited,'s0');
- assert.equal(picked.length,9);assert.equal(picked[0].name,'Générique retouché');assert.ok(picked[1].name.endsWith('02 Attente'));assert.ok(picked.every(p=>p.name!=='Autre'));
+ assert.equal(picked.length,12);assert.equal(picked[0].name,'Ouverture retouchée');assert.ok(picked[1].name.endsWith('02 Plateau'));assert.ok(picked.every(p=>p.name!=='Autre'));
  assert.throws(()=>api.collectOBSProjects('show:inconnue',records,edited,null),/plus de scène/);
  console.log(controls.obsStatus.textContent);
  console.log('PASS : six animations, gel à 0 %, alpha global et intégré, sauvegarde JSON, HTML autonome, référence UUID, ZIP et assistant d’émission.');
