@@ -93,3 +93,4 @@ Côté régie, le lien reçu ouvre le conducteur ; « Créer les scènes » prod
 - **Suggestions en un clic** sous les champs (moment du jingle, ambiance, fonction, message de pause…) et **blocs prêts** (pause avec jingles, interview, séquence vidéo, live sur scène, appel d’auditeur).
 - **Frise collante** : en faisant défiler, une frise compacte reste en haut avec l’heure de fin et le dépassement éventuel.
 - Côté régie, « Médias et scènes OBS » liste ce qu’il faut récupérer et les jingles à créer.
+- **Créer avec l’IA** : l’animateur décrit son émission (ou colle un ancien conducteur, un mail, des notes), copie la demande préparée dans l’IA de son choix (Claude, ChatGPT…), puis colle la réponse. Le Studio la vérifie, montre un aperçu et remplace le conducteur (annulable). Le format est décrit dans [FORMAT-CONDUCTEUR.md](FORMAT-CONDUCTEUR.md).
