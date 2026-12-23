@@ -68,9 +68,20 @@ body.rd-mode{background:#141317}body.rd-mode .rd{display:block}.rd{overflow-x:cl
 @media(max-width:690px){.templates{flex-wrap:nowrap;align-items:flex-end;gap:18px}.tpl-group>div{flex-wrap:nowrap}.head-actions{flex-wrap:wrap}
 .center{display:contents}.workspace>*,.center>*{grid-column:1;min-width:0}.center>:first-child{order:1}.workspace>aside.panel:not(.inspector){order:2}.workspace>.inspector{order:3;grid-row:auto}.center>:not(:first-child){order:4}
 .rd .rd-seg-head .rd-spacer{flex-basis:100%;height:0}.rd .rd-seg-head .rd-tools{margin-left:auto}.rd .rd-dur input{width:40px}.rd .rd-dur span{display:none}.rd .rd-seg-head{row-gap:4px}}
+/* Fond animé Arts Mada : CSS seul. */
+.am-fond{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+/* Projecteurs de plateau */
+.am-projecteurs i{position:absolute;top:-10vh;width:60vw;height:125vh;transform-origin:50% 0;background:linear-gradient(#c20b1d55,#c20b1d00 85%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);animation:am-faisceau 18s ease-in-out infinite alternate}
+.am-projecteurs i:nth-child(1){left:-15vw}
+.am-projecteurs i:nth-child(2){right:-15vw;animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes am-faisceau{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){.am-fond i{animation:none}}
+@media print{.am-fond{display:none}}
+@media screen{.rd{background:transparent}}
 </style>
 </head>
 <body>
+<div class="am-fond am-projecteurs" aria-hidden="true"><i></i><i></i></div>
 <header><div class="brand"><img class="brand-logo" id="brandLogo" alt="Logo officiel Radio Arts Mada"><div><strong>ARTS MADA</strong><small>STUDIO TV / RÉGIE</small></div></div><div class="head-actions"><nav class="head-nav" aria-label="Sites et pages Arts Mada"><a class="guide-link" href="https://cedric-os.tail4864f4.ts.net:10000/artsmada">Extracteur ↗</a><a class="guide-link" href="https://cedric-os.tail4864f4.ts.net:9443/equipe" title="Démo, accessible avec Tailscale">Music ↗</a><a class="guide-link rd-link" href="#conducteur">Conducteur</a><a class="guide-link" href="documentation.html" target="_blank" rel="noopener">Guide &amp; aide ↗</a></nav><button id="jumpOBS">Pack OBS</button><button id="jumpChecklist">Checklist</button><button id="backup">Sauvegarder le projet</button></div></header>
 <main>
 <div class="page-title"><div><h1>Habillage d’antenne</h1><p>Créer, composer et exporter les visuels de tes émissions.</p></div><div class="title-actions"><button class="show-open" id="showOpen" type="button">✨ Assistant d’émission</button><span class="label-chip">FULL HD · 16:9</span></div></div>
