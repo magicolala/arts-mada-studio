@@ -94,11 +94,18 @@ select option:hover,select option:focus-visible{background:#2c2c33}
 select option:checked{background:#411d24;color:#ffc7ca}
 select option::checkmark{color:#ff5c6c}
 }
+.team-btn{min-height:40px}.team-btn.warn{border-color:#e8bc83;color:#ffd9a3}
+.team-dialog{width:min(440px,calc(100vw - 24px));border:1px solid var(--line);border-radius:14px;background:#1b1b20;color:var(--ink);padding:0}.team-dialog::backdrop{background:rgba(0,0,0,.6)}
+.team-in{padding:22px 24px 24px}.team-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.team-head h2{margin:0;font-size:22px}.team-dialog .team-x{min-width:44px;min-height:44px;font-size:22px;background:transparent;border:0}
+.team-lead{line-height:1.5;margin:12px 0 16px}.team-note{color:#a8a8ae;font-size:13px;line-height:1.5;margin:14px 0 0}.team-login label{display:block;font-weight:650;margin:12px 0 6px}
+.team-login input{width:100%;min-height:44px;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#111115;color:var(--ink)}
+.team-dialog button.team-main{background:var(--red);border-color:var(--red);color:#fff;min-height:46px;width:100%;margin-top:18px}.team-dialog button.team-main:hover{background:#dc172a}
+.team-msg{color:#ff9da7;margin:12px 0 0;line-height:1.4}.team-state{color:#b6edcd;margin:0}.team-acts{display:grid;gap:8px;margin-top:4px}.team-acts button{min-height:44px}
 </style>
 </head>
 <body>
 <div class="am-fond am-projecteurs" aria-hidden="true"><i></i><i></i></div>
-<header><div class="brand"><img class="brand-logo" id="brandLogo" alt="Logo officiel Radio Arts Mada"><div><strong>ARTS MADA</strong><small>STUDIO TV / RÉGIE</small></div></div><div class="head-actions"><nav class="head-nav" aria-label="Sites et pages Arts Mada"><a class="guide-link" href="https://cedric-os.tail4864f4.ts.net:10000/artsmada">Extracteur ↗</a><a class="guide-link" href="https://cedric-os.tail4864f4.ts.net:10000/music/" title="Démo publique">Music ↗</a><a class="guide-link rd-link" href="#conducteur">Conducteur</a><a class="guide-link" href="documentation.html" target="_blank" rel="noopener">Guide &amp; aide ↗</a></nav><button id="jumpOBS">Pack OBS</button><button id="jumpChecklist">Checklist</button><button id="backup">Sauvegarder le projet</button></div></header>
+<header><div class="brand"><img class="brand-logo" id="brandLogo" alt="Logo officiel Radio Arts Mada"><div><strong>ARTS MADA</strong><small>STUDIO TV / RÉGIE</small></div></div><div class="head-actions"><button type="button" class="team-btn" hidden>Se connecter</button><nav class="head-nav" aria-label="Sites et pages Arts Mada"><a class="guide-link" href="https://cedric-os.tail4864f4.ts.net:10000/artsmada">Extracteur ↗</a><a class="guide-link" href="https://cedric-os.tail4864f4.ts.net:10000/music/" title="Démo publique">Music ↗</a><a class="guide-link rd-link" href="#conducteur">Conducteur</a><a class="guide-link" href="documentation.html" target="_blank" rel="noopener">Guide &amp; aide ↗</a></nav><button id="jumpOBS">Pack OBS</button><button id="jumpChecklist">Checklist</button><button id="backup">Sauvegarder le projet</button></div></header>
 <main>
 <div class="page-title"><div><h1>Habillage d’antenne</h1><p>Créer, composer et exporter les visuels de tes émissions.</p></div><div class="title-actions"><button class="show-open" id="showOpen" type="button">✨ Assistant d’émission</button><span class="label-chip">FULL HD · 16:9</span></div></div>
 <nav class="templates" id="templates" aria-label="Modèles de création"></nav>
@@ -174,6 +181,23 @@ select option::checkmark{color:#ff5c6c}
 <div class="rd-grid"><label class="rd-field rd-span2">Rubriques du bandeau<input id="rdTags" data-k="tags" maxlength="80" placeholder="Culture / Société / Actualité"></label><label class="rd-field rd-span2">Réalisation technique<input id="rdCredit" data-k="credit" maxlength="80" placeholder="Pour le générique de fin"></label><label class="rd-field rd-span2">Habillage<select id="rdLook" data-k="look"><option value="magazine">Magazine</option><option value="magazine-motion">Magazine animé</option><option value="static">Classique fixe</option><option value="motion">Classique animé</option></select></label></div>
 <div class="rd-actions"><button type="button" class="primary" id="rdCreate">Créer les scènes</button><label class="rd-import">Ouvrir un fichier de conducteur<input type="file" id="rdFile" accept=".json,application/json"></label><button type="button" class="danger" id="rdDelete">Supprimer ce conducteur</button></div></details></section>
 </form>
+<dialog class="team-dialog" id="teamDialog" aria-labelledby="teamTitle"><div class="team-in">
+<div class="team-head"><h2 id="teamTitle">Espace de l’équipe</h2><button type="button" class="team-x" id="teamClose" aria-label="Fermer">×</button></div>
+<form id="teamLogin" class="team-login">
+<p class="team-lead">Connecte-toi avec ton compte de l’extracteur : tes modèles, conducteurs et habillages seront enregistrés sur cedric-OS et partagés avec toute l’équipe, sur tous les ordinateurs.</p>
+<label for="teamUser">Identifiant</label><input id="teamUser" autocomplete="username" maxlength="32" required>
+<label for="teamPass">Mot de passe</label><input id="teamPass" type="password" autocomplete="current-password" maxlength="256" required>
+<p class="team-msg" id="teamLoginMsg" role="alert" hidden></p>
+<button type="submit" class="team-main" id="teamSubmit">Se connecter</button>
+<p class="team-note">Pas de compte ? Demande-le à Cédric. Sans connexion, le Studio fonctionne comme avant : tout reste sur cet ordinateur.</p>
+</form>
+<div id="teamIn" class="team-signed" hidden>
+<p class="team-lead">Connecté en tant que <strong id="teamName"></strong>.</p>
+<p class="team-state" id="teamState" aria-live="polite"></p>
+<p class="team-note">Les modèles, conducteurs et habillages sont partagés avec toute l’équipe. Une modification faite ailleurs arrive ici en moins d’une minute.</p>
+<div class="team-acts"><button type="button" class="team-main" id="teamSync">Synchroniser maintenant</button><button type="button" id="teamOut">Se déconnecter</button></div>
+</div>
+</div></dialog>
 <dialog class="rd-ai" id="rdAi" aria-labelledby="rdAiTitle"><form method="dialog" class="rd-ai-in" id="rdAiForm">
 <div class="rd-ai-head"><h2 id="rdAiTitle">Créer le conducteur avec l’IA</h2><button type="button" class="rd-icon" id="rdAiClose" aria-label="Fermer">✕</button></div>
 <p class="rd-help">Fonctionne avec l’IA de ton choix (Claude, ChatGPT, Mistral…). Ce que tu écris est envoyé à cette IA : n’y mets rien de confidentiel.</p>
@@ -673,8 +697,8 @@ let db,library=[];
 async function openDB(){return new Promise((resolve,reject)=>{const request=indexedDB.open('arts-mada-studio-tv',1);request.onupgradeneeded=()=>request.result.createObjectStore('projects',{keyPath:'id'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
 function tx(mode,fn){return new Promise((ok,no)=>{const t=db.transaction('projects',mode),store=t.objectStore('projects'),req=fn(store);t.oncomplete=()=>ok(req?.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)})}
 async function readLibrary(){try{if(!db)db=await openDB();return await tx('readonly',s=>s.getAll())}catch{try{return JSON.parse(localStorage.getItem('arts-mada-tv-fallback')||'[]')}catch{return[]}}}
-async function writeRecord(entry){if(db){await tx('readwrite',s=>s.put(entry));return}const next=[...library.filter(v=>v.id!==entry.id),entry];localStorage.setItem('arts-mada-tv-fallback',JSON.stringify(next))}
-async function eraseRecord(id){if(db){await tx('readwrite',s=>s.delete(id));return}localStorage.setItem('arts-mada-tv-fallback',JSON.stringify(library.filter(x=>x.id!==id)))}
+async function writeRecord(entry,fromCloud){if(!fromCloud)cloudNoteRecord(entry);if(db){await tx('readwrite',s=>s.put(entry));return}const next=[...library.filter(v=>v.id!==entry.id),entry];localStorage.setItem('arts-mada-tv-fallback',JSON.stringify(next))}
+async function eraseRecord(id,fromCloud){if(!fromCloud)cloudForget('habillage',id);if(db){await tx('readwrite',s=>s.delete(id));return}localStorage.setItem('arts-mada-tv-fallback',JSON.stringify(library.filter(x=>x.id!==id)))}
 async function renderLibrary(){library=await readLibrary();library.sort((a,b)=>b.updated-a.updated);$('libraryCount').textContent=library.length+' création(s)';const box=$('library');box.replaceChildren();if(!library.length){const p=document.createElement('p');p.className='muted';p.textContent='Aucune création enregistrée.';box.append(p)}for(const r of library){const row=document.createElement('div');row.className='library-row';const desc=document.createElement('div');desc.className='desc';const title=document.createElement('strong');title.textContent=r.project.name;const info=document.createElement('small');info.textContent=new Date(r.updated).toLocaleString('fr-FR')+' · '+r.project.layers.length+' calque(s)';desc.append(title,info);const open=document.createElement('button');open.textContent='Charger';open.onclick=()=>loadProject(r.project,r.id);const del=document.createElement('button');del.className='danger';del.textContent='Supprimer';del.onclick=async()=>{if(!confirm('Supprimer '+r.project.name+' ?'))return;try{await eraseRecord(r.id);if(savedId===r.id)savedId=null;await renderLibrary();msg('Création supprimée.')}catch{msg('Suppression impossible.')}};row.append(desc,open,del);box.append(row)}updateShowScopes()}
 /* Une option « Émission : … » par émission créée avec l’assistant, dans le choix du contenu du pack OBS. */
 function libraryShows(records){const shows=new Map();for(const r of records)if(r.show?.id){const s=shows.get(r.show.id)||{id:r.show.id,name:r.show.name,count:0};s.count++;shows.set(r.show.id,s)}return [...shows.values()].sort((a,b)=>a.name.localeCompare(b.name,'fr'))}
@@ -901,7 +925,7 @@ function rdNormalize(o){
   updated:Number(o.updated)||Date.now()}
 }
 const rdLoad=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return Array.isArray(v)?v:f}catch{return f}};
-const rdStore=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const rdStore=(k,v)=>{cloudNoteList(k,v);try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 let rdAll=rdLoad(RD_STORE,[]).map(rdNormalize),rdCustom=rdLoad(RD_PRESETS,[]).filter(p=>p&&typeof p==='object'),rd=null,rdSaveTimer=0,rdToastTimer=0,rdDragId=null;
 function rdPresets(){return [...SHOW_PRESETS.map(p=>({...p,label:p.label||p.name})),...rdCustom.map(p=>({...rdNormalize(p),id:rdText(p.id,60),label:rdText(p.label,60)||rdText(p.name,60),custom:true}))]}
 function rdFromPreset(p,keep={}){return rdNormalize({...keep,preset:p.id,name:p.name,special:'',host:p.host,hostRole:p.hostRole,tags:p.tags,credit:p.credit,look:p.look,start:p.start||keep.start||'',target:p.target||60,guests:p.guests||[],segments:(p.segments||[]).map(s=>({...s,id:uid()}))})}
@@ -1202,7 +1226,7 @@ $('rdPrint').onclick=()=>{rdBuildSheet();window.print()};
 $('rdNext').onclick=()=>{
  const d=rd.date?new Date(rd.date+'T12:00:00'):new Date();d.setDate(d.getDate()+7);
  const prev=rd;rdOpen(rdNormalize({...structuredClone(rd),id:uid(),date:rdISO(d),special:'',segments:rdBlank(rd.segments)}));
- rdToast('Conducteur du '+rdDateLabel(rd.date)+' prêt : même équipe et même déroulé, sujets à remplir.',()=>{rdAll=rdAll.filter(r=>r.id!==rd.id);rdStore(RD_STORE,rdAll);rdOpen(prev)})
+ rdToast('Conducteur du '+rdDateLabel(rd.date)+' prêt : même équipe et même déroulé, sujets à remplir.',()=>{cloudForget('conducteur',rd.id);rdAll=rdAll.filter(r=>r.id!==rd.id);rdStore(RD_STORE,rdAll);rdOpen(prev)})
 };
 $('rdSavePreset').onclick=()=>{
  const name=rd.name.trim();if(!name){rdToast('Donne d’abord un nom à l’émission.');$('rdName').focus();return}
@@ -1213,7 +1237,7 @@ $('rdSavePreset').onclick=()=>{
  rdToast(!ok?'Modèle non enregistré : stockage plein.':existing>=0?'Modèle « '+name+' » mis à jour.':'Modèle « '+name+' » enregistré : il apparaît à l’étape 1 et dans l’assistant.')
 };
 $('rdDelete').onclick=()=>{
- const gone=rd;rdAll=rdAll.filter(r=>r.id!==gone.id);rdStore(RD_STORE,rdAll);
+ const gone=rd;cloudForget('conducteur',gone.id);rdAll=rdAll.filter(r=>r.id!==gone.id);rdStore(RD_STORE,rdAll);
  rdOpen(rdAll[0]||rdNewOne());rdToast('Conducteur « '+rdTitleOf(gone)+' » supprimé.',()=>rdOpen(gone))
 };
 $('rdCreate').onclick=async()=>{
@@ -1284,8 +1308,119 @@ $('rdAiCheck').onclick=rdAiShow;
 $('rdAiClose').onclick=$('rdAiCancel').onclick=()=>$('rdAi').close();
 $('rdAiApply').onclick=()=>{if(!rdAiResult)return;const before=structuredClone(rd);rdOpen(rdAiResult);$('rdAi').close();$('rdAiReply').value='';$('rdAiPreview').replaceChildren();
  rdToast('Conducteur créé avec l’IA : relis-le avant de l’envoyer.',()=>rdOpen(before))};
+/* Espace de l’équipe sur cedric-OS : comptes de l’extracteur, base partagée des modèles, conducteurs et habillages.
+   Absent sur GitHub Pages ou en fichier local : le Studio reste alors 100 % local. */
+var cloud={api:'/artsmada/api',on:location.protocol==='https:'&&location.pathname.startsWith('/studio'),user:'',csrf:'',since:0,
+ known:{modele:new Map(),conducteur:new Map(),habillage:new Map()},applying:false,state:'off',error:'',last:0,queue:Promise.resolve(),pending:0,heavy:new Set(),pulling:false};
+const CLOUD_KIND={[RD_STORE]:'conducteur',[RD_PRESETS]:'modele'};
+async function cloudFetch(path,opt={}){
+ const res=await fetch(cloud.api+path,{credentials:'same-origin',...opt,headers:{...(opt.body!=null?{'Content-Type':'application/json'}:{}),...(cloud.csrf?{'X-CSRF-Token':cloud.csrf}:{}),...(opt.headers||{})}});
+ let data=null;try{data=await res.json()}catch{}
+ if(!data)throw Object.assign(Error('Serveur de l’équipe injoignable.'),{offline:true});
+ if(res.status===401&&path!=='/login'){cloudSignedOut();throw Error('Session terminée : reconnecte-toi.')}
+ if(!res.ok)throw Object.assign(Error(typeof data.detail==='string'?data.detail:'Erreur du serveur.'),{status:res.status});
+ return data
+}
+function cloudPaint(){
+ const label=!cloud.user?'Se connecter':cloud.state==='sync'?'Équipe : synchronisation…':cloud.state==='error'?'⚠ Équipe · '+cloud.user:'✓ Équipe · '+cloud.user;
+ document.querySelectorAll('.team-btn').forEach(b=>{b.hidden=!cloud.on;b.textContent=label;b.classList.toggle('warn',cloud.state==='error')});
+ $('teamLogin').hidden=!!cloud.user;$('teamIn').hidden=!cloud.user;$('teamName').textContent=cloud.user;
+ $('teamState').textContent=cloud.state==='error'?'⚠ '+cloud.error:cloud.state==='sync'?'Synchronisation en cours…':cloud.last?'✓ À jour · dernière synchronisation à '+new Date(cloud.last).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
+}
+function cloudSettle(){if(cloud.user)cloud.state=cloud.pending||cloud.pulling?'sync':cloud.failed?'error':'ok';cloudPaint()}
+function cloudFail(e){cloud.failed=true;cloud.state='error';cloud.error=e.offline?'Serveur de l’équipe injoignable : tes modifications restent sur cet ordinateur et partiront au retour de la connexion.':e.message;cloudPaint()}
+function cloudSignedOut(){cloud.failed=false;cloud.user='';cloud.csrf='';cloud.since=0;cloud.state='off';for(const m of Object.values(cloud.known))m.clear();cloudPaint()}
+function cloudSend(kind,id,body,mark){
+ cloud.pending++;cloud.state='sync';cloudPaint();
+ cloud.queue=cloud.queue.then(async()=>{
+  try{
+   await cloudFetch('/studio/items/'+kind+'/'+encodeURIComponent(id),body===null?{method:'DELETE'}:{method:'PUT',body});
+   if(body===null)cloud.known[kind].delete(id);else cloud.known[kind].set(id,mark);
+   if(kind==='conducteur'&&rd&&id===rd.id&&body!==null)$('rdSaved').textContent='✓ Enregistré pour l’équipe';
+   cloud.failed=false;cloud.last=Date.now();
+  }catch(e){
+   if(e.status===413){cloud.known[kind].set(id,mark);if(!cloud.heavy.has(id)){cloud.heavy.add(id);msg(e.message)}}
+   else if(e.status!==401)cloudFail(e);
+  }finally{cloud.pending=Math.max(0,cloud.pending-1);cloudSettle()}
+ });
+ return cloud.queue
+}
+function cloudPut(kind,id,item,mark){if(cloud&&cloud.user&&!cloud.applying&&cloud.known[kind].get(id)!==mark)cloudSend(kind,id,JSON.stringify(item),mark)}
+function cloudForget(kind,id){if(cloud&&cloud.user&&!cloud.applying&&cloud.known[kind].has(id))cloudSend(kind,id,null)}
+function cloudNoteRecord(entry){cloudPut('habillage',entry.id,entry,String(entry.updated))}
+/* Les conducteurs ne sont supprimés que sur demande (la liste locale est limitée à 60) ; les modèles suivent la liste. */
+function cloudNoteList(key,list){
+ if(!cloud||!cloud.user||cloud.applying)return;const kind=CLOUD_KIND[key];if(!kind)return;
+ for(const item of list)if(item?.id)cloudPut(kind,item.id,item,JSON.stringify(item));
+ if(kind==='modele')for(const id of [...cloud.known.modele.keys()])if(!list.some(p=>p.id===id))cloudForget('modele',id);
+}
+async function cloudPull(first=false){
+ if(!cloud.user||cloud.pulling)return;cloud.pulling=true;
+ try{
+  const data=await cloudFetch('/studio/items?since='+cloud.since);
+  let lib=false,list=false,reopen=null;
+  cloud.applying=true;
+  try{
+   for(const it of data.items){
+    const k=it.kind,id=it.id;
+    if(k==='modele'){
+     const i=rdCustom.findIndex(p=>p.id===id);
+     if(it.deleted){if(i>=0)rdCustom.splice(i,1);cloud.known.modele.delete(id)}
+     else{const v={...it.data,id};if(i>=0)rdCustom[i]=v;else rdCustom.push(v);cloud.known.modele.set(id,JSON.stringify(v))}
+     list=true
+    }else if(k==='conducteur'){
+     const i=rdAll.findIndex(r=>r.id===id),mine=i>=0?rdAll[i]:null;
+     if(it.deleted){cloud.known.conducteur.delete(id);if(i>=0&&!(rd&&rd.id===id))rdAll.splice(i,1);list=true;continue}
+     const v=rdNormalize({...it.data,id});cloud.known.conducteur.set(id,JSON.stringify(v));
+     if(mine&&mine.updated>v.updated)continue;
+     if(i>=0)rdAll[i]=v;else rdAll.push(v);list=true;
+     if(rd&&rd.id===id&&v.updated>rd.updated)reopen=v
+    }else if(k==='habillage'){
+     const mine=library.find(r=>r.id===id);
+     if(it.deleted){cloud.known.habillage.delete(id);if(mine){await eraseRecord(id,true);lib=true}continue}
+     cloud.known.habillage.set(id,String(it.data.updated));
+     if(mine&&mine.updated>=it.data.updated)continue;
+     try{cleanProject(it.data.project);await writeRecord({...it.data,id},true);lib=true}catch{}
+    }
+   }
+   if(list){rdAll.sort((a,b)=>b.updated-a.updated);rdStore(RD_STORE,rdAll);rdStore(RD_PRESETS,rdCustom)}
+  }finally{cloud.applying=false}
+  cloud.since=data.now;
+  if(list&&rd){
+   const editing=document.activeElement&&document.activeElement.closest?.('.rd')&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+   if(reopen&&!editing){rd=reopen;rdRenderAll()}else{rdRenderPresets();rdRenderPick()}
+   rdPresetOptions()
+  }
+  if(lib)await renderLibrary();
+  /* Envoie ce qui n’est que sur cet ordinateur (premier passage) ou n’a pas pu partir. */
+  rdCustom.forEach(p=>p?.id&&cloudPut('modele',p.id,p,JSON.stringify(p)));
+  rdAll.forEach(r=>cloudPut('conducteur',r.id,r,JSON.stringify(r)));
+  (lib?library:await readLibrary()).forEach(r=>r?.id&&r.project&&cloudNoteRecord(r));
+  cloud.failed=false;cloud.last=Date.now();
+  if(first&&data.items.length)msg('Espace de l’équipe chargé : '+data.items.filter(i=>!i.deleted).length+' élément(s) partagé(s).');
+ }catch(e){if(e.status!==401)cloudFail(e)}finally{cloud.pulling=false;cloudSettle()}
+}
+function cloudSignedIn(d){
+ if(d.must_change){cloudSignedOut();const m=$('teamLoginMsg');m.textContent='Choisis d’abord ton mot de passe dans l’extracteur (première connexion), puis reviens ici.';m.hidden=false;return false}
+ cloud.user=d.username;cloud.csrf=d.csrf;cloud.state='sync';cloudPaint();cloudPull(true);return true
+}
+async function cloudStart(){
+ if(!cloud.on)return;cloudPaint();
+ try{cloudSignedIn(await cloudFetch('/session'))}catch(e){if(e.offline){cloud.on=false}cloudPaint()}
+ setInterval(()=>{if(document.visibilityState==='visible')cloudPull()},20000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cloudPull()});
+}
+document.querySelectorAll('.team-btn').forEach(b=>b.onclick=()=>{cloudPaint();$('teamDialog').showModal();(cloud.user?$('teamSync'):$('teamUser')).focus()});
+$('teamClose').onclick=()=>$('teamDialog').close();
+$('teamLogin').onsubmit=async e=>{
+ e.preventDefault();const m=$('teamLoginMsg');m.hidden=true;$('teamSubmit').disabled=true;
+ try{const d=await cloudFetch('/login',{method:'POST',body:JSON.stringify({username:$('teamUser').value.trim(),password:$('teamPass').value})});$('teamPass').value='';if(cloudSignedIn(d))$('teamDialog').close()}
+ catch(err){m.textContent=err.message;m.hidden=false}finally{$('teamSubmit').disabled=false}
+};
+$('teamSync').onclick=()=>cloudPull();
+$('teamOut').onclick=async()=>{try{await cloudFetch('/logout',{method:'POST',body:'{}'})}catch{}cloudSignedOut();$('teamDialog').close();msg('Déconnecté : le Studio enregistre de nouveau seulement sur cet ordinateur.')};
 addEventListener('hashchange',rdRoute);rdRoute();
-$('brandLogo').src=ARTS_MADA_LOGO;loadImage(ARTS_MADA_LOGO).then(redraw).catch(()=>msg('Logo officiel non chargé.'));refresh();tick();renderLibrary().then(migrateLegacy).then(renderLibrary).catch(()=>msg('Bibliothèque locale indisponible.'));
+$('brandLogo').src=ARTS_MADA_LOGO;loadImage(ARTS_MADA_LOGO).then(redraw).catch(()=>msg('Logo officiel non chargé.'));refresh();tick();renderLibrary().then(migrateLegacy).then(renderLibrary).catch(()=>msg('Bibliothèque locale indisponible.')).finally(cloudStart);
 </script>
 </body>
 </html>
