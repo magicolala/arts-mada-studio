@@ -78,11 +78,26 @@ body.rd-mode{background:#141317}body.rd-mode .rd{display:block}.rd{overflow-x:cl
 @media (prefers-reduced-motion:reduce){.am-fond i{animation:none}}
 @media print{.am-fond{display:none}}
 @media screen{.rd{background:transparent}}
+/* Listes déroulantes Arts Mada. */
+select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,#0000 50%,#ff5c6c 50%),linear-gradient(135deg,#ff5c6c 50%,#0000 50%)!important;background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%!important;background-size:5px 5px!important;background-repeat:no-repeat!important;padding-right:34px!important;border-radius:8px;cursor:pointer}
+select:hover{border-color:#e42d3c}
+select option{background:#1d1c22;color:#f6f6f6}
+@supports (appearance:base-select){
+select,select::picker(select){appearance:base-select}
+select{display:inline-flex!important;background-image:none!important;padding-right:12px!important;align-items:center;justify-content:space-between;gap:10px}
+select::picker-icon{color:#ff5c6c;transition:rotate .15s}
+select:open::picker-icon{rotate:180deg}
+select::picker(select){background:#1d1c22;color:#f6f6f6;border:1px solid #44444c;border-radius:12px;padding:6px;margin-block:4px;box-shadow:0 12px 32px #000a}
+select option{padding:9px 12px;border-radius:8px;min-height:0;gap:8px;cursor:pointer}
+select option:hover,select option:focus-visible{background:#2c2c33}
+select option:checked{background:#411d24;color:#ffc7ca}
+select option::checkmark{color:#ff5c6c}
+}
 </style>
 </head>
 <body>
 <div class="am-fond am-projecteurs" aria-hidden="true"><i></i><i></i></div>
-<header><div class="brand"><img class="brand-logo" id="brandLogo" alt="Logo officiel Radio Arts Mada"><div><strong>ARTS MADA</strong><small>STUDIO TV / RÉGIE</small></div></div><div class="head-actions"><nav class="head-nav" aria-label="Sites et pages Arts Mada"><a class="guide-link" href="https://cedric-os.tail4864f4.ts.net:10000/artsmada">Extracteur ↗</a><a class="guide-link" href="https://cedric-os.tail4864f4.ts.net:9443/equipe" title="Démo, accessible avec Tailscale">Music ↗</a><a class="guide-link rd-link" href="#conducteur">Conducteur</a><a class="guide-link" href="documentation.html" target="_blank" rel="noopener">Guide &amp; aide ↗</a></nav><button id="jumpOBS">Pack OBS</button><button id="jumpChecklist">Checklist</button><button id="backup">Sauvegarder le projet</button></div></header>
+<header><div class="brand"><img class="brand-logo" id="brandLogo" alt="Logo officiel Radio Arts Mada"><div><strong>ARTS MADA</strong><small>STUDIO TV / RÉGIE</small></div></div><div class="head-actions"><nav class="head-nav" aria-label="Sites et pages Arts Mada"><a class="guide-link" href="https://cedric-os.tail4864f4.ts.net:10000/artsmada">Extracteur ↗</a><a class="guide-link" href="https://cedric-os.tail4864f4.ts.net:10000/music/" title="Démo publique">Music ↗</a><a class="guide-link rd-link" href="#conducteur">Conducteur</a><a class="guide-link" href="documentation.html" target="_blank" rel="noopener">Guide &amp; aide ↗</a></nav><button id="jumpOBS">Pack OBS</button><button id="jumpChecklist">Checklist</button><button id="backup">Sauvegarder le projet</button></div></header>
 <main>
 <div class="page-title"><div><h1>Habillage d’antenne</h1><p>Créer, composer et exporter les visuels de tes émissions.</p></div><div class="title-actions"><button class="show-open" id="showOpen" type="button">✨ Assistant d’émission</button><span class="label-chip">FULL HD · 16:9</span></div></div>
 <nav class="templates" id="templates" aria-label="Modèles de création"></nav>
