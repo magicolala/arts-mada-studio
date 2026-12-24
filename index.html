@@ -101,6 +101,37 @@ select option::checkmark{color:#ff5c6c}
 .team-login input{width:100%;min-height:44px;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#111115;color:var(--ink)}
 .team-dialog button.team-main{background:var(--red);border-color:var(--red);color:#fff;min-height:46px;width:100%;margin-top:18px}.team-dialog button.team-main:hover{background:#dc172a}
 .team-msg{color:#ff9da7;margin:12px 0 0;line-height:1.4}.team-state{color:#b6edcd;margin:0}.team-acts{display:grid;gap:8px;margin-top:4px}.team-acts button{min-height:44px}
+
+/* Mode direct : chrono plein écran pour suivre l'émission séquence par séquence. */
+.live{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#0c0c0f;color:var(--ink)}
+.live::backdrop{background:#000}
+.live[open]{display:grid;grid-template-rows:auto 1fr auto auto}
+.live-top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:14px clamp(14px,3vw,32px);border-bottom:1px solid var(--line)}
+.live-top strong{font-size:16px}.live-top .live-meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.live-top .live-meta b{color:var(--ink);font-weight:600}
+.live-drift.late b{color:#ff8a8a}.live-drift.early b{color:#9fe0a8}
+.live-x{min-width:44px;min-height:44px;font-size:22px;background:transparent;border:0;color:var(--ink)}
+.live-main{display:grid;align-content:center;gap:10px;padding:clamp(16px,4vw,56px);overflow:auto}
+.live-kind{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--c,#ccc)}
+.live-kind::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c,#ccc)}
+.live-title{font-size:clamp(28px,5vw,64px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+.live-detail{font-size:clamp(16px,2vw,22px);color:#d9d7de;margin:0}
+.live-notes{font-size:16px;color:#ffd58a;margin:0;white-space:pre-wrap}.live-notes:empty{display:none}
+.live-clock{font-size:clamp(72px,16vw,200px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;margin:16px 0 0;letter-spacing:-.03em}
+.live-clock small{display:block;font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:6px}
+.live.warn .live-clock{color:#ffbf5e}.live.over .live-clock{color:#ff6b6b}
+.live-bar{height:8px;border-radius:8px;background:#26262d;overflow:hidden;max-width:900px}.live-bar i{display:block;height:100%;width:0;background:var(--c,#ccc);transition:width .25s linear}
+.live.over .live-bar i{background:#ff6b6b}
+.live-next{color:var(--muted);font-size:17px;margin:8px 0 0}.live-next b{color:var(--ink);font-weight:600}
+.live-strip{display:flex;gap:3px;padding:0 clamp(14px,3vw,32px) 10px}
+.live-strip button{flex:var(--m,1) 1 0;min-width:6px;height:28px;padding:0;border:0;border-radius:4px;background:var(--c,#555);opacity:.35;cursor:pointer}
+.live-strip button.done{opacity:.15}.live-strip button.now{opacity:1;outline:2px solid #fff;outline-offset:2px}
+.live-ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px clamp(14px,3vw,32px) max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.live-ctl button{min-height:56px;padding:0 22px;font-size:17px;border-radius:12px}
+.live-ctl .live-go{background:var(--red);border-color:var(--red);color:#fff;min-width:min(320px,100%);font-weight:700}.live-ctl .live-go:hover{background:#dc172a}
+.live-help{width:100%;text-align:center;color:var(--muted);font-size:13px;margin:0}
+@media(max-width:700px){.live-top{position:relative;padding-right:64px}.live-x{position:absolute;top:8px;right:8px}.live-top .live-meta{gap:4px 14px}.live-ctl button{flex:1 1 40%}.live-ctl .live-go{flex-basis:100%;order:-1}}
+@media(hover:none),(max-width:700px){.live-help{display:none}}
 </style>
 </head>
 <body>
@@ -174,13 +205,20 @@ select option::checkmark{color:#ff5c6c}
 <ol class="rd-list" id="rdList" aria-label="Séquences de l’émission"></ol><div class="rd-addbar" id="rdAddBar" role="group" aria-label="Ajouter une séquence"></div><div class="rd-blocks" id="rdBlocks" role="group" aria-label="Blocs prêts"></div></section>
 <section class="rd-step rd-final" id="rdS4" aria-labelledby="rdH4"><h2 id="rdH4">C’est prêt ?</h2>
 <div class="rd-checks" id="rdChecks"></div>
-<div class="rd-actions"><button type="button" class="primary" id="rdSend">Envoyer à la régie</button><button type="button" id="rdPrint">Imprimer ou PDF</button><button type="button" id="rdNext">Préparer la semaine suivante</button><button type="button" id="rdSavePreset">Enregistrer comme modèle</button></div>
+<div class="rd-actions"><button type="button" class="primary" id="rdSend">Envoyer à la régie</button><button type="button" id="rdLive">Lancer le direct</button><button type="button" id="rdPrint">Imprimer ou PDF</button><button type="button" id="rdNext">Préparer la semaine suivante</button><button type="button" id="rdSavePreset">Enregistrer comme modèle</button></div>
 <div class="rd-share" id="rdShare" hidden><p>Envoie ce lien à la régie (mail, WhatsApp…). Il ouvre ce conducteur, prêt à l’emploi.</p><div><input id="rdLink" readonly aria-label="Lien du conducteur"><button type="button" id="rdCopy">Copier</button><button type="button" id="rdDownload">Fichier</button></div></div>
 <details class="rd-regie" id="rdRegie"><summary>Côté régie : médias et scènes OBS</summary>
 <div class="rd-medias" id="rdMedias"></div>
 <div class="rd-grid"><label class="rd-field rd-span2">Rubriques du bandeau<input id="rdTags" data-k="tags" maxlength="80" placeholder="Culture / Société / Actualité"></label><label class="rd-field rd-span2">Réalisation technique<input id="rdCredit" data-k="credit" maxlength="80" placeholder="Pour le générique de fin"></label><label class="rd-field rd-span2">Habillage<select id="rdLook" data-k="look"><option value="magazine">Magazine</option><option value="magazine-motion">Magazine animé</option><option value="static">Classique fixe</option><option value="motion">Classique animé</option></select></label></div>
 <div class="rd-actions"><button type="button" class="primary" id="rdCreate">Créer les scènes</button><label class="rd-import">Ouvrir un fichier de conducteur<input type="file" id="rdFile" accept=".json,application/json"></label><button type="button" class="danger" id="rdDelete">Supprimer ce conducteur</button></div></details></section>
 </form>
+<dialog class="live" id="liveDialog" aria-labelledby="liveTitle">
+<div class="live-top"><strong id="liveShow"></strong><div class="live-meta"><span>Heure <b id="liveNow">--:--</b></span><span id="liveEnd">Fin prévue <b>--:--</b></span><span class="live-drift" id="liveDrift"></span></div><button type="button" class="live-x" id="liveClose" aria-label="Fermer le mode direct (le chrono continue)">×</button></div>
+<div class="live-main" aria-live="polite"><span class="live-kind" id="liveKind"></span><h2 class="live-title" id="liveTitle"></h2><p class="live-detail" id="liveDetail"></p><p class="live-notes" id="liveNotes"></p>
+<div class="live-clock" id="liveClock" role="timer" aria-live="off">0:00<small></small></div><div class="live-bar"><i id="liveBar"></i></div><p class="live-next" id="liveNext"></p></div>
+<div class="live-strip" id="liveStrip" role="group" aria-label="Séquences : cliquer pour y aller"></div>
+<div class="live-ctl"><button type="button" id="livePrev">← Précédente</button><button type="button" class="live-go" id="liveGo">Top départ</button><button type="button" id="liveStop">Terminer le direct</button><p class="live-help">Espace ou → : séquence suivante · ← : précédente · Échap : fermer sans arrêter le chrono</p></div>
+</dialog>
 <dialog class="team-dialog" id="teamDialog" aria-labelledby="teamTitle"><div class="team-in">
 <div class="team-head"><h2 id="teamTitle">Espace de l’équipe</h2><button type="button" class="team-x" id="teamClose" aria-label="Fermer">×</button></div>
 <form id="teamLogin" class="team-login">
@@ -1110,7 +1148,7 @@ function rdAddMany(list){
 }
 const RD_BLOCKS=[['Pause avec jingles',()=>[rdNewSeg('jingle',{title:'Avant la pause'}),rdNewSeg('pause'),rdNewSeg('jingle',{title:'Retour de pause'})]],['Interview',()=>[rdNewSeg('guest'),rdNewSeg('topic',{minutes:10})]],['Séquence vidéo',()=>[rdNewSeg('jingle',{title:'Transition entre sujets'}),rdNewSeg('media')]],['Live sur scène',()=>[rdNewSeg('jingle',{title:'Transition entre sujets'}),rdNewSeg('stage')]],['Appel d’auditeur',()=>[rdNewSeg('phone',{detail:'Auditeur'})]]];
 /* Horaires, numéros des sujets, résumé, liste de vérification : tout ce qui dépend du contenu, sans reconstruire les champs. */
-function rdRefresh(){
+function rdRefresh(){if(typeof liveButton==='function')liveButton();
  const t=rundownTimes(rd.start,rd.segments),items=$('rdList').children,labels=[];let topic=0,off=0;
  const host=rd.host.trim(),names=[host,...rd.guests.map(g=>g.name.trim())].filter(Boolean);
  rd.segments.forEach((s,i)=>{
@@ -1223,6 +1261,53 @@ $('rdCopy').onclick=async()=>{$('rdLink').select();try{await navigator.clipboard
 $('rdDownload').onclick=()=>{const {updated,...o}=rd,a=rdEl('a',{href:URL.createObjectURL(new Blob([JSON.stringify({type:'arts-mada-conducteur',version:1,conducteur:o},null,2)],{type:'application/json'})),download:('Conducteur '+(rd.name||'émission')+(rd.date?' '+rd.date:'')).replace(/[\\/:*?"<>|]+/g,'-')+'.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $('rdFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o?.type!=='arts-mada-conducteur')throw Error();rdReceive(o.conducteur,'Conducteur ouvert')}catch{rdToast('Ce fichier n’est pas un conducteur Arts Mada.')}};
 $('rdPrint').onclick=()=>{rdBuildSheet();window.print()};
+/* Mode direct : chrono de l'émission. L'état est gardé dans le navigateur : fermer ou recharger la page ne l'arrête pas. */
+var LIVE_STORE='arts-mada-direct',liveTick=null,liveLock=null;
+function liveState(){try{const o=JSON.parse(localStorage.getItem(LIVE_STORE)||'null');return o&&o.id===rd.id?o:null}catch{return null}}
+function liveKeep(o){if(o)localStorage.setItem(LIVE_STORE,JSON.stringify(o));else localStorage.removeItem(LIVE_STORE)}
+function liveClock(ms){const neg=ms<0,t=Math.floor(Math.abs(ms)/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sec=String(t%60).padStart(2,'0');return (neg?'+':'')+(h?h+':'+String(m).padStart(2,'0'):m)+':'+sec}
+function liveHM(ms){const d=new Date(ms);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function liveLabel(i){let n=0;for(let k=0;k<=i;k++)if(rd.segments[k].type==='topic')n++;const s=rd.segments[i];return RUNDOWN_TYPES[s.type].name+(s.type==='topic'?' '+n:'')}
+function liveName(s){return s.title.trim()||RUNDOWN_TYPES[s.type].title||RUNDOWN_TYPES[s.type].name}
+function liveFull(i){const l=liveLabel(i),n=liveName(rd.segments[i]);return n===l?l:l+' · '+n}
+function liveRender(){
+ const st=liveState(),segs=rd.segments,now=Date.now(),dlg=$('liveDialog');$('liveNow').textContent=liveHM(now);
+ const mins=segs.map(s=>clamp(Math.round(Number(s.minutes)||0),0,600)*60000),total=mins.reduce((a,b)=>a+b,0);
+ const i=st?Math.min(st.i,segs.length-1):0,s=segs[i];if(!s)return;
+ const el=st?now-st.seg:0,left=mins[i]-el,after=mins.slice(i+1).reduce((a,b)=>a+b,0);
+ dlg.style.setProperty('--c',getComputedStyle(document.querySelector('.rd-t-'+s.type)||document.body).getPropertyValue('--c')||'#ccc');
+ $('liveShow').textContent=(rd.name||'Émission')+(rd.special?' · '+rd.special:'');
+ $('liveKind').textContent=(liveName(s)===liveLabel(i)?'':liveLabel(i)+' · ')+'Séquence '+(i+1)+' sur '+segs.length;$('liveTitle').textContent=liveName(s);
+ $('liveDetail').textContent=s.type==='jingle'?'':s.detail.trim();$('liveNotes').textContent=s.notes?.trim()?'Régie : '+s.notes.trim():'';
+ $('liveClock').firstChild.textContent=liveClock(st?left:mins[i]);$('liveClock').lastChild.textContent=st?(left<0?'de dépassement':'restantes sur '+mins[i]/60000+' min'):'prévu : '+mins[i]/60000+' min';
+ $('liveBar').style.width=(st&&mins[i]?Math.min(100,el/mins[i]*100):0)+'%';
+ dlg.classList.toggle('over',!!st&&left<0);dlg.classList.toggle('warn',!!st&&left>=0&&left<=60000&&mins[i]>60000);
+ const n=segs[i+1];$('liveNext').replaceChildren(...(n?['Ensuite : ',rdEl('b',{text:liveFull(i+1)}),' ('+n.minutes+' min)']:['Dernière séquence']));
+ if(st){const end=now+Math.max(0,left)+after,plan=st.start+total,d=Math.round((end-plan)/60000);
+  $('liveEnd').replaceChildren('Fin estimée ',rdEl('b',{text:liveHM(end)}));
+  $('liveDrift').className='live-drift'+(d>0?' late':d<0?' early':'');$('liveDrift').replaceChildren(rdEl('b',{text:d>0?'Retard '+d+' min':d<0?'Avance '+(-d)+' min':'Dans les temps'}))}
+ else{const m=/^(\d{1,2}):(\d{2})$/.exec(rd.start||'');$('liveEnd').replaceChildren('Durée prévue ',rdEl('b',{text:rundownTimes(rd.start,segs).duration}));$('liveDrift').textContent=m?'Début prévu '+rd.start.replace(':','h'):''}
+ $('liveGo').textContent=!st?'Top départ':i<segs.length-1?'Séquence suivante →':'Fin de l’émission';
+ $('livePrev').disabled=!st||i===0;$('liveStop').hidden=!st;
+ const strip=$('liveStrip');if(strip.children.length!==segs.length)strip.replaceChildren(...segs.map((x,k)=>rdEl('button',{type:'button',class:'rd-t-'+x.type,style:'--m:'+Math.max(1,x.minutes),onclick:()=>liveJump(k)})));
+ [...strip.children].forEach((b,k)=>{b.className='rd-t-'+segs[k].type+(st&&k<i?' done':'')+(k===i?' now':'');b.setAttribute('aria-label',liveFull(k)+(k===i?' (en cours)':''));b.setAttribute('aria-current',k===i?'step':'false')})
+}
+function liveJump(k){const st=liveState(),now=Date.now();liveKeep({id:rd.id,i:clamp(k,0,rd.segments.length-1),seg:now,start:st?st.start:now});liveRender()}
+function liveNext(){const st=liveState();if(!st)return liveJump(0);if(st.i>=rd.segments.length-1)return liveEnd();liveJump(st.i+1)}
+function liveEnd(){const st=liveState();liveKeep(null);liveClose();if(st)rdToast('Direct terminé : '+liveClock(Date.now()-st.start).replace('+','')+' d’antenne.')}
+async function liveOpen(){
+ if(!rd.segments.length)return rdToast('Ajoute au moins une séquence avant de lancer le direct.');
+ const d=$('liveDialog');$('liveStrip').replaceChildren();liveRender();if(!d.open)d.showModal();$('liveGo').focus();
+ clearInterval(liveTick);liveTick=setInterval(liveRender,250);try{liveLock=await navigator.wakeLock?.request('screen')}catch{}
+}
+function liveClose(){clearInterval(liveTick);liveTick=null;try{liveLock?.release()}catch{}liveLock=null;if($('liveDialog').open)$('liveDialog').close();liveButton()}
+function liveButton(){$('rdLive').textContent=liveState()?'Reprendre le direct':'Lancer le direct'}
+$('rdLive').onclick=liveOpen;$('liveGo').onclick=liveNext;$('livePrev').onclick=()=>{const st=liveState();if(st&&st.i>0)liveJump(st.i-1)};
+$('liveStop').onclick=liveEnd;$('liveClose').onclick=liveClose;$('liveDialog').addEventListener('close',liveClose);
+$('liveDialog').addEventListener('keydown',e=>{if(e.target.closest('.live-strip,.live-ctl,.live-x')&&(e.key===' '||e.key==='Enter'))return;
+ if(e.key===' '||e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();liveNext()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();$('livePrev').click()}});
+document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&$('liveDialog').open&&(!liveLock||liveLock.released)){try{liveLock=await navigator.wakeLock?.request('screen')}catch{}}});
+
 $('rdNext').onclick=()=>{
  const d=rd.date?new Date(rd.date+'T12:00:00'):new Date();d.setDate(d.getDate()+7);
  const prev=rd;rdOpen(rdNormalize({...structuredClone(rd),id:uid(),date:rdISO(d),special:'',segments:rdBlank(rd.segments)}));

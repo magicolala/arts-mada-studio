@@ -95,6 +95,19 @@ Côté régie, le lien reçu ouvre le conducteur ; « Créer les scènes » prod
 - Côté régie, « Médias et scènes OBS » liste ce qu’il faut récupérer et les jingles à créer.
 - **Créer avec l’IA** : l’animateur décrit son émission (ou colle un ancien conducteur, un mail, des notes), copie la demande préparée dans l’IA de son choix (Claude, ChatGPT…), puis colle la réponse. Le Studio la vérifie, montre un aperçu et remplace le conducteur (annulable). Le format est décrit dans [FORMAT-CONDUCTEUR.md](FORMAT-CONDUCTEUR.md).
 
+### Mode direct
+
+« Lancer le direct » (étape « C’est prêt ? ») ouvre un chrono plein écran pour l’animateur ou la régie :
+
+- séquence en cours en grand, précision, note régie et séquence suivante ;
+- compte à rebours de la séquence : orange dans la dernière minute, rouge en dépassement ;
+- heure, fin estimée et avance ou retard sur la durée prévue ;
+- « Top départ », puis Espace ou → pour passer à la suite, ← pour revenir ; la frise du bas permet de sauter à une séquence ;
+- Échap ferme sans arrêter le chrono : « Reprendre le direct » repart au même endroit, même après rechargement de la page ;
+- l’écran reste allumé pendant le direct quand le navigateur le permet.
+
+`node test-direct.mjs` vérifie le parcours.
+
 ### Espace de l’équipe (cedric-OS)
 
 Sur https://cedric-os.tail4864f4.ts.net:10000/studio/, le bouton **Se connecter** (en haut) ouvre une session avec un compte de l’extracteur. Les modèles d’émission, les conducteurs et la bibliothèque d’habillages sont alors enregistrés dans la base de l’extracteur et partagés avec toute l’équipe ; les modifications des autres arrivent en moins d’une minute. Au premier passage, ce qui n’existait que dans le navigateur est envoyé. Sans connexion, ou sur GitHub Pages (version de secours), tout reste local comme avant. Un habillage de plus de 32 Mo reste local.

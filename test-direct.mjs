@@ -1,0 +1,60 @@
+import {createRequire} from "node:module"; const {chromium}=createRequire(import.meta.url)("playwright");
+import assert from 'node:assert/strict';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import path from 'node:path';
+// Mode direct : chrono plein écran, séquence suivante, avance/retard, reprise après rechargement.
+const here=path.dirname(fileURLToPath(import.meta.url));
+const shots=process.env.SHOW_SCREENSHOTS||'';
+const url=pathToFileURL(path.join(here,'index.html')).href;
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+const errors=[];
+const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+await ctx.addInitScript(()=>{const real=Date.now;let off=0;Date.now=()=>real()+off;window.__avance=ms=>{off+=ms}});
+const page=await ctx.newPage();page.on('pageerror',e=>errors.push(String(e)));
+await page.goto(url+'#conducteur');await page.waitForSelector('#prop-text',{state:'attached'});
+await page.getByRole('radio',{name:/Ici on en parle/}).click();
+await page.locator('#rdStart').fill('15:00');
+await page.locator('#rdList > li.rd-t-topic').nth(0).getByLabel('Titre du sujet').fill('Bilan culturel de l’année');
+assert.equal(await page.locator('#rdLive').textContent(),'Lancer le direct');
+await page.locator('#rdLive').click();
+const dlg=page.locator('#liveDialog');
+assert.ok(await dlg.isVisible(),'le mode direct s’ouvre en plein écran');
+assert.equal(await page.locator('#liveTitle').textContent(),'Générique de début');
+assert.match(await page.locator('#liveClock').textContent(),/^1:00prévu : 1 min/);
+assert.equal(await page.locator('#liveStrip button').count(),10);
+assert.equal(await page.locator('#liveGo').textContent(),'Top départ');
+await page.keyboard.press('Space');
+assert.equal(await page.locator('#liveGo').textContent(),'Séquence suivante →');
+assert.match(await page.locator('#liveDrift').textContent(),/Dans les temps/);
+// Le générique déborde de 90 s : chrono en dépassement, retard annoncé.
+await page.evaluate(()=>__avance(150000));await page.waitForTimeout(400);
+assert.match(await page.locator('#liveClock').textContent(),/^\+1:30de dépassement/);
+assert.ok(await dlg.evaluate(d=>d.classList.contains('over')));
+assert.match(await page.locator('#liveDrift').textContent(),/Retard 2 min/);
+await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowRight');
+assert.match(await page.locator('#liveKind').textContent(),/^Sujet 1 · Séquence 4 sur 10/);
+assert.equal(await page.locator('#liveTitle').textContent(),'Bilan culturel de l’année');
+assert.match(await page.locator('#liveNext').textContent(),/Ensuite : Sujet 2/);
+await page.keyboard.press('ArrowLeft');
+assert.match(await page.locator('#liveKind').textContent(),/^Séquence 3 sur 10/);
+if(shots)await page.screenshot({path:shots+'/direct-ordi.png'});
+// Échap ferme sans arrêter ; après rechargement, on reprend au même endroit.
+await page.keyboard.press('Escape');
+assert.equal(await dlg.isVisible(),false);
+assert.equal(await page.locator('#rdLive').textContent(),'Reprendre le direct');
+await page.reload();await page.waitForSelector('#prop-text',{state:'attached'});
+await page.locator('#rdLive').click();
+assert.match(await page.locator('#liveKind').textContent(),/^Séquence 3 sur 10/);
+// Clic sur la frise, puis fin de l’émission.
+await page.locator('#liveStrip button').nth(9).click();
+assert.equal(await page.locator('#liveGo').textContent(),'Fin de l’émission');
+await page.locator('#liveGo').click();
+assert.equal(await dlg.isVisible(),false);
+assert.equal(await page.locator('#rdLive').textContent(),'Lancer le direct');
+// Téléphone : rien ne déborde.
+await page.setViewportSize({width:390,height:844});await page.locator('#rdLive').click();await page.keyboard.press('Space');
+assert.equal(await page.evaluate(()=>{const d=document.querySelector('#liveDialog');return d.scrollWidth-d.clientWidth}),0);
+if(shots)await page.screenshot({path:shots+'/direct-mobile.png'});
+assert.deepEqual(errors,[]);
+await browser.close();
+console.log('PASS : mode direct (chrono, dépassement, retard, clavier, frise, reprise, fin, mobile)');
