@@ -1,0 +1,59 @@
+/* Arts-Mada Design System v1.0 */
+/* Polices auto-hébergées (licence SIL OFL, voir fonts/) : la CSP 'self' bloque les CDN. */
+@font-face { font-family:'Oswald'; font-style:normal; font-display:swap; font-weight:200 700; src:url('fonts/oswald-latin-wght-normal.woff2') format('woff2-variations'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Oswald'; font-style:normal; font-display:swap; font-weight:200 700; src:url('fonts/oswald-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:'Nunito'; font-style:normal; font-display:swap; font-weight:200 1000; src:url('fonts/nunito-latin-wght-normal.woff2') format('woff2-variations'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Nunito'; font-style:normal; font-display:swap; font-weight:200 1000; src:url('fonts/nunito-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:'IBM Plex Mono'; font-style:normal; font-display:swap; font-weight:400; src:url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'IBM Plex Mono'; font-style:normal; font-display:swap; font-weight:400; src:url('fonts/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:'IBM Plex Mono'; font-style:normal; font-display:swap; font-weight:500; src:url('fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'IBM Plex Mono'; font-style:normal; font-display:swap; font-weight:500; src:url('fonts/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+:root {
+ --am-font-body: "Nunito", system-ui, sans-serif;
+ --am-font-heading: "Oswald", "Arial Narrow", sans-serif;
+ --am-font-mono: "IBM Plex Mono", monospace;
+ --am-red: #d92532; --am-red-strong: #b91c29;
+ --am-bg: #101114; --am-surface: #1c1e23; --am-muted: #a1a1aa; --am-text: #f8f9fc;
+ --am-space-1: 4px; --am-space-2: 8px; --am-space-3: 12px; --am-space-4: 16px; --am-space-6: 24px; --am-space-8: 32px;
+ --am-radius-button: 8px; --am-radius-card: 12px;
+ --am-duration: 180ms;
+ --am-title-xl: clamp(2rem, 5vw, 3.5rem);
+ --am-title-lg: clamp(1.5rem, 3vw, 2rem);
+}
+.am-ui { font-family: var(--am-font-body); }
+.am-heading { font-family: var(--am-font-heading); font-weight: 600; line-height: 1.2; }
+.am-mono { font-family: var(--am-font-mono); font-variant-numeric: tabular-nums; }
+.am-button { font-family: var(--am-font-body); font-weight: 800; border-radius: var(--am-radius-button); padding: 10px 16px; border: 1px solid transparent; background: var(--am-red-strong); color: white; cursor: pointer; transition: background var(--am-duration); }
+.am-button:hover { background: var(--am-red); }
+.am-button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.am-card { border-radius: var(--am-radius-card); padding: var(--am-space-4); background: var(--am-surface); color: var(--am-text); }
+@media (prefers-reduced-motion: reduce) { .am-button { transition: none; } }
+
+/* v1.1 — opt-in shared components */
+.am-field { display:grid; gap:8px; font-family:var(--am-font-body); }
+.am-label { font-weight:700; font-size:.875rem; }
+.am-input { width:100%; box-sizing:border-box; padding:12px; border:1px solid #71717a; border-radius:8px; background:var(--am-bg); color:var(--am-text); font:inherit; }
+.am-input:focus-visible,.am-nav a:focus-visible,.am-button:focus-visible { outline:2px solid #f8f9fc; outline-offset:3px; }
+.am-input[aria-invalid="true"] { border-color:#ff8991; }
+.am-button:disabled { opacity:.55; cursor:not-allowed; }
+.am-button--secondary { background:transparent; border-color:#71717a; }
+.am-button--secondary:hover { background:#34343b; }
+.am-table-wrap { overflow-x:auto; }
+.am-table { width:100%; border-collapse:collapse; font-family:var(--am-font-body); }
+.am-table th,.am-table td { text-align:start; padding:12px; border-bottom:1px solid #52525b; }
+.am-table th { font-weight:800; }
+.am-dialog { width:min(480px,calc(100% - 32px)); box-sizing:border-box; border:1px solid #71717a; border-radius:12px; background:var(--am-surface); color:var(--am-text); padding:24px; }
+.am-dialog::backdrop { background:rgb(0 0 0 / 65%); }
+.am-notice { padding:12px 16px; border:1px solid #71717a; border-radius:8px; background:var(--am-surface); color:var(--am-text); }
+.am-notice--error { border-color:#ff8991; }
+.am-notice--success { border-color:#78dba4; }
+.am-nav { display:flex; flex-wrap:wrap; gap:8px; }
+.am-nav a { padding:10px 12px; color:inherit; text-decoration:none; font-weight:700; border-radius:8px; }
+.am-nav a[aria-current="page"] { background:var(--am-red-strong); color:white; }
+.am-player { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.am-player audio { width:100%; max-width:480px; }
+.am-live { display:inline-flex; align-items:center; gap:8px; font-weight:800; color:#ff8991; }
+.am-live::before { content:""; width:8px; height:8px; border-radius:50%; background:currentColor; }
+.am-lower-third { display:grid; gap:4px; padding:16px 24px; border-inline-start:6px solid var(--am-red); background:rgb(16 17 20 / 90%); color:var(--am-text); }
+.am-lower-third strong { font-family:var(--am-font-heading); font-size:clamp(1.5rem,4vw,2.5rem); line-height:1.2; }
+.am-lower-third span { font-family:var(--am-font-body); font-weight:600; }
