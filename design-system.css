@@ -1,0 +1,22 @@
+/* Arts-Mada Design System v1.0 */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap');
+:root {
+ --am-font-body: "Nunito", system-ui, sans-serif;
+ --am-font-heading: "Oswald", "Arial Narrow", sans-serif;
+ --am-font-mono: "IBM Plex Mono", monospace;
+ --am-red: #d92532; --am-red-strong: #b91c29;
+ --am-bg: #101114; --am-surface: #1c1e23; --am-muted: #a1a1aa; --am-text: #f8f9fc;
+ --am-space-1: 4px; --am-space-2: 8px; --am-space-3: 12px; --am-space-4: 16px; --am-space-6: 24px; --am-space-8: 32px;
+ --am-radius-button: 8px; --am-radius-card: 12px;
+ --am-duration: 180ms;
+ --am-title-xl: clamp(2rem, 5vw, 3.5rem);
+ --am-title-lg: clamp(1.5rem, 3vw, 2rem);
+}
+.am-ui { font-family: var(--am-font-body); }
+.am-heading { font-family: var(--am-font-heading); font-weight: 600; line-height: 1.2; }
+.am-mono { font-family: var(--am-font-mono); font-variant-numeric: tabular-nums; }
+.am-button { font-family: var(--am-font-body); font-weight: 800; border-radius: var(--am-radius-button); padding: 10px 16px; border: 1px solid transparent; background: var(--am-red-strong); color: white; cursor: pointer; transition: background var(--am-duration); }
+.am-button:hover { background: var(--am-red); }
+.am-button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.am-card { border-radius: var(--am-radius-card); padding: var(--am-space-4); background: var(--am-surface); color: var(--am-text); }
+@media (prefers-reduced-motion: reduce) { .am-button { transition: none; } }
