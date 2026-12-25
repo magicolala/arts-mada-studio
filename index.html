@@ -105,6 +105,15 @@ select option::checkmark{color:#ff5c6c}
 
 .page-title h1,.panel-title h2,.inspector h3,.brand strong{font-family:var(--am-font-heading);font-weight:600;letter-spacing:.02em}
 .rd-clock,.rd-seg-time,kbd{font-family:var(--am-font-mono);font-variant-numeric:tabular-nums}
+
+/* Shared UI migration — editor chrome only */
+:root{--bg:var(--am-bg);--panel:var(--am-surface);--red:var(--am-red-strong);--muted:var(--am-muted);--ink:var(--am-text)}
+button{border-radius:var(--am-radius-button);font-weight:700;transition:background var(--am-duration)}
+.panel{border-radius:var(--am-radius-card)}
+.field input:not([type=range]):not([type=color]),.field select,.field textarea,.project-name{border-radius:var(--am-radius-button)}
+.templates,.exports,.library-controls{gap:var(--am-space-2)}
+.panel-title h2{font-size:16px}.page-title h1{font-size:clamp(26px,3vw,36px)}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
 <body>
