@@ -100,3 +100,15 @@ Côté régie, le lien reçu ouvre le conducteur ; « Créer les scènes » prod
 Sur https://cedric-os.tail4864f4.ts.net:10000/studio/, le bouton **Se connecter** (en haut) ouvre une session avec un compte de l’extracteur. Les modèles d’émission, les conducteurs et la bibliothèque d’habillages sont alors enregistrés dans la base de l’extracteur et partagés avec toute l’équipe ; les modifications des autres arrivent en moins d’une minute. Au premier passage, ce qui n’existait que dans le navigateur est envoyé. Sans connexion, ou sur GitHub Pages (version de secours), tout reste local comme avant. Un habillage de plus de 32 Mo reste local.
 
 `test-equipe.mjs` vérifie le partage entre deux navigateurs contre un vrai serveur de l’extracteur (adresse locale 127.0.0.1:18299, comptes `essai` et `emma`).
+
+## Régie en direct : le conducteur pilote OBS
+
+Dans le conducteur, « Diriger OBS en direct » change les scènes d'OBS Studio dans l'ordre de l'émission.
+
+1. Importer dans OBS le pack de l'émission (« Créer les scènes », puis « Pack OBS »).
+2. Dans OBS : Outils → Paramètres du serveur WebSocket → activer le serveur.
+3. Dans le navigateur du PC de régie : saisir le mot de passe, se connecter, puis « Prendre l'antenne ». Accepter l'accès au réseau local s'il est demandé.
+
+La connexion ne change aucune scène. L'enchaînement automatique est désactivé par défaut et se coupe si une scène manque ou si la connexion tombe. Un changement fait directement dans OBS recale la conduite. L'adresse et le mot de passe restent dans ce navigateur ; les conducteurs et modèles passent par l'espace de l'équipe. Le fichier `regie-obs.js` doit être publié avec `index.html`.
+
+`node test-regie.mjs` vérifie ce parcours face à un OBS simulé. L'essai avec un vrai OBS reste à faire sur le PC de régie.
