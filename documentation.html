@@ -17,6 +17,11 @@
 @media print{.top,.sidebar,.quick,.hero-actions,.page-end,footer{display:none}body{background:white}main{padding:0;max-width:none}.frame{display:block}.hero{background:white;color:black;border:0;padding:0;display:block}.hero p,.eyebrow{color:black}.hero img{max-width:350px}.tile,figure,table,.tip{break-inside:avoid}article section{break-before:auto;scroll-margin:0}details>*{display:block!important}}
 
 h1,h2,h3,.brand strong{font-family:var(--am-font-heading);font-weight:600}
+
+:root{--red:var(--am-red-strong);--red-dark:#930a1c}
+.btn{border-radius:var(--am-radius-button);font-weight:800}
+h1,h2,h3{letter-spacing:.01em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
