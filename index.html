@@ -115,6 +115,13 @@ button{border-radius:var(--am-radius-button);font-weight:700;transition:backgrou
 .panel-title h2{font-size:16px}.page-title h1{font-size:clamp(26px,3vw,36px)}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
+<style>
+#obsLive{width:min(720px,94vw);max-height:92vh;overflow:auto;padding:22px;background:#1d1c21;color:#f4f2f5;border:1px solid #3a3840;border-radius:14px}
+#obsLive::backdrop{background:#000b}.live-head,.live-controls,.live-link{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.live-head{justify-content:space-between;align-items:center}
+.live-link label{flex:1 1 180px;display:grid;gap:4px;font-size:13px}#liveStatus.ok{color:#8fe0a8}#liveClock{font-size:22px;font-variant-numeric:tabular-nums;min-height:1.4em}#liveClock.over{color:#ff7b85}
+#liveSteps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}#liveSteps button{width:100%;display:grid;grid-template-columns:52px 1fr;text-align:left;gap:2px 8px}#liveSteps small{grid-column:2;opacity:.65}
+#liveSteps .on button{outline:2px solid #ff4655;background:#4a1a21}#liveSteps .missing small{color:#ffb86b;opacity:1}.live-auto{display:flex;gap:8px;align-items:center;font-size:13px}
+</style>
 </head>
 <body>
 <div class="am-fond am-projecteurs" aria-hidden="true"><i></i><i></i></div>
@@ -187,7 +194,7 @@ button{border-radius:var(--am-radius-button);font-weight:700;transition:backgrou
 <ol class="rd-list" id="rdList" aria-label="Séquences de l’émission"></ol><div class="rd-addbar" id="rdAddBar" role="group" aria-label="Ajouter une séquence"></div><div class="rd-blocks" id="rdBlocks" role="group" aria-label="Blocs prêts"></div></section>
 <section class="rd-step rd-final" id="rdS4" aria-labelledby="rdH4"><h2 id="rdH4">C’est prêt ?</h2>
 <div class="rd-checks" id="rdChecks"></div>
-<div class="rd-actions"><button type="button" class="primary" id="rdSend">Envoyer à la régie</button><button type="button" id="rdPrint">Imprimer ou PDF</button><button type="button" id="rdNext">Préparer la semaine suivante</button><button type="button" id="rdSavePreset">Enregistrer comme modèle</button></div>
+<div class="rd-actions"><button type="button" class="primary" id="rdSend">Envoyer à la régie</button><button type="button" id="rdLive">Diriger OBS en direct</button><button type="button" id="rdPrint">Imprimer ou PDF</button><button type="button" id="rdNext">Préparer la semaine suivante</button><button type="button" id="rdSavePreset">Enregistrer comme modèle</button></div>
 <div class="rd-share" id="rdShare" hidden><p>Envoie ce lien à la régie (mail, WhatsApp…). Il ouvre ce conducteur, prêt à l’emploi.</p><div><input id="rdLink" readonly aria-label="Lien du conducteur"><button type="button" id="rdCopy">Copier</button><button type="button" id="rdDownload">Fichier</button></div></div>
 <details class="rd-regie" id="rdRegie"><summary>Côté régie : médias et scènes OBS</summary>
 <div class="rd-medias" id="rdMedias"></div>
@@ -1435,5 +1442,6 @@ $('teamOut').onclick=async()=>{try{await cloudFetch('/logout',{method:'POST',bod
 addEventListener('hashchange',rdRoute);rdRoute();
 $('brandLogo').src=ARTS_MADA_LOGO;loadImage(ARTS_MADA_LOGO).then(redraw).catch(()=>msg('Logo officiel non chargé.'));refresh();tick();renderLibrary().then(migrateLegacy).then(renderLibrary).catch(()=>msg('Bibliothèque locale indisponible.')).finally(cloudStart);
 </script>
+<script src="regie-obs.js"></script>
 </body>
 </html>
