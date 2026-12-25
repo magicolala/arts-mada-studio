@@ -7,3 +7,16 @@ Le fichier CSS contient les tokens préfixés am- et les composants opt-in am-bu
 Palette de référence : rouge #D92532, rouge intense #B91C29, fond #101114, surface #1C1E23, secondaire #A1A1AA, texte #F8F9FC. Utiliser le rouge intense pour les boutons avec texte blanc. Espacements multiples de 4 px, rayons 8/12 px, transitions 180 ms.
 
 Recette avant fusion : vérifier mobile 360 px, tablette, desktop, focus clavier, chargement des polices et absence de régression des exports OBS. Les trois copies CSS doivent rester identiques ; Studio est la référence de cette première version. Une distribution versionnée centralisée pourra remplacer les copies.
+
+## v1.1 — Bibliothèque de composants
+
+- Formulaires : am-field, am-label, am-input ; associer label et id, aria-invalid et message d'erreur.
+- Boutons : am-button, am-button--secondary ; utiliser button ou a selon l'action.
+- Tableaux : am-table-wrap, am-table ; conserver les en-têtes th.
+- Modales : am-dialog sur un élément dialog natif, showModal(), close(), titre accessible et retour du focus.
+- Notifications : am-notice, am-notice--error, am-notice--success ; role=status ou alert selon le contexte.
+- Navigation : am-nav et aria-current=page.
+- Audio : am-player autour d'un audio controls natif ; am-live pour le statut.
+- Habillage TV : am-lower-third avec strong et span. Prototype CSS, non intégré au moteur d'export OBS.
+
+Les composants sont opt-in ; leur ajout ne remplace pas automatiquement les composants historiques. Les styles des applications restent à migrer progressivement. Les polices Google nécessitent une connexion ; prévoir un hébergement local si nécessaire.
